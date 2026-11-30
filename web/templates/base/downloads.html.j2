@@ -1,0 +1,12 @@
+{#- Local version of the shared macro. One pattern for every item: the control (official badge, text key, or the sunk key of a store
+    that is not open yet) and, under it, the state. The state stays inside the link, as the checker requires; styles.css shows it as a
+    block under the control. Keep the badge classes: they carry the margin profile of each Google PNG. -#}
+{% macro download(item, t, lang, href=none) -%}
+{% if item.state == 'soon' %}<span class="download-link"><span class="dl-control dl-control-sunk">{{ t[item.kind] }}</span><span class="download-state">{{ t[item.state] }}</span></span>
+{% else %}<a class="download-link{% if item.kind in ['play', 'app_store'] %} store-link{% endif %}" href="{{ href or item.url }}">
+{% if item.kind == 'app_store' %}
+<span class="dl-control"><img class="store-badge store-badge-app-store" src="{{ badge_asset('app_store', lang, 'black') }}" alt="{{ t.app_store }}"></span>
+{% elif item.kind == 'play' %}
+<span class="dl-control"><img class="store-badge store-badge-play store-badge-play-{{ 'inset' if lang in ['en', 'eu', 'gl'] else 'full' }}" src="{{ badge_asset('play', lang) }}" alt="{{ t.play }}"></span>
+{% else %}<span class="dl-control dl-control-key">{{ t[item.kind] }}</span>{% endif %}<span class="download-state">{{ t[item.state] }}</span></a>{% endif %}
+{%- endmacro %}

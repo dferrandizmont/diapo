@@ -1,4 +1,4 @@
-appId: es.diapo.app
+appId: es.diapo.android
 ---
 # Wait for capture readiness before and after pressing the shutter.
 # Saving/developing may continue later; callers also wait for gallery results.

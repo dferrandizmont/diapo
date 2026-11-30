@@ -18,20 +18,20 @@
   --display: "Chakra Petch", "Barlow Semi Condensed", system-ui, sans-serif;
   --text: "Barlow Semi Condensed", system-ui, sans-serif;
   /* Light: the light gallery and the light camera of design A. */
-  --bg: #F1F0EB; --plate: #FBFAF6; --hair: #D9D6CC; --ink: #1B1C1E; --soft: #55595F; --accent: #B93420;
+  --bg: #F1F0EB; --plate: #FBFAF6; --hair: #D9D6CC; --ink: #1B1C1E; --soft: #55595F; --accent: #B93420; --accent-on-sunk: #9F2D1B; --accent-on-body: #B03120;
   --body: #E2DFD6; --body-top: #ECE9E1; --key-top: #F6F4EE; --key-bot: #E9E6DE; --key-shadow: rgba(0, 0, 0, 0.35);
   --key-hi: rgba(255, 255, 255, 0.7); --sunk-top: #D3D0C7; --sunk-bot: #DCD9D0; --tray: #CFCBC1; --foot: #E2DFD6;
   --plate-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); --body-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
   /* Fixed: the LCD, the viewfinder and the shutter look the same in both themes. */
   --lcd-top: #C3CDAF; --lcd-bot: #AEBA98; --lcd-ink: #18200F; --viewfinder: #0B0C0D; --silk2: #A9ADB2;
-  --red: #C93A20;
+  --red: #C93A20; --red-hi: #C94A30;
   /* Design C, only inside the disposable block. */
   --kraft-top: #CBA36C; --kraft-bot: #B68B54; --c-ink: #1A1713; --c-ink2: #3A332A; --c-paper: #F2E8D3;
   --c-paper-light: #FFF8E6; --c-red: #BA2E1C; --c-yellow: #F2C230;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111214; --plate: #17181A; --hair: #2C2E32; --ink: #ECEAE3; --soft: #A4A8AE; --accent: #FF7A59;
+    --bg: #111214; --plate: #17181A; --hair: #2C2E32; --ink: #ECEAE3; --soft: #A4A8AE; --accent: #FF7A59; --accent-on-sunk: #FF7A59; --accent-on-body: #FF7A59;
     --body: #232528; --body-top: #2B2D31; --key-top: #3D4045; --key-bot: #2A2C30; --key-shadow: #050506;
     --key-hi: rgba(255, 255, 255, 0.08); --sunk-top: #17181A; --sunk-bot: #222427; --tray: #0B0C0D; --foot: #0B0C0D;
     --plate-shadow: none; --body-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
@@ -40,7 +40,7 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111214; --plate: #17181A; --hair: #2C2E32; --ink: #ECEAE3; --soft: #A4A8AE; --accent: #FF7A59;
+  --bg: #111214; --plate: #17181A; --hair: #2C2E32; --ink: #ECEAE3; --soft: #A4A8AE; --accent: #FF7A59; --accent-on-sunk: #FF7A59; --accent-on-body: #FF7A59;
   --body: #232528; --body-top: #2B2D31; --key-top: #3D4045; --key-bot: #2A2C30; --key-shadow: #050506;
   --key-hi: rgba(255, 255, 255, 0.08); --sunk-top: #17181A; --sunk-bot: #222427; --tray: #0B0C0D; --foot: #0B0C0D;
   --plate-shadow: none; --body-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
@@ -50,7 +50,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.5; }
 img, svg { display: block; max-width: 100%; }
-a { color: var(--accent); text-underline-offset: 0.2em; }
+a { color: var(--accent-on-body); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; overflow-wrap: break-word; }
@@ -66,15 +66,18 @@ p { margin: 0; }
 .silk { font-family: var(--display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
 
 /* Raised keys of the camera. */
-.key { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1.375rem;
+.key, .dl-control-key { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1.375rem;
   border: 0; border-radius: 8px; background: linear-gradient(180deg, var(--key-top), var(--key-bot));
   box-shadow: inset 0 1px 0 var(--key-hi), 0 3px 0 var(--key-shadow); color: var(--ink);
   font-family: var(--display); font-weight: 600; font-size: 1rem; text-decoration: none; text-align: center; cursor: pointer; }
-.key:hover { text-decoration: none; filter: brightness(1.03); }
-a.key:active, button.key:active { transform: translateY(2px); box-shadow: inset 0 1px 0 var(--key-hi), 0 1px 0 var(--key-shadow); }
-.key-sunk { background: linear-gradient(180deg, var(--sunk-top), var(--sunk-bot)); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3); color: var(--soft); cursor: default; }
+.key:hover, .dl a.download-link:hover .dl-control-key { text-decoration: none; filter: brightness(1.03); }
+a.key:active, button.key:active, .dl a.download-link:active .dl-control-key { transform: translateY(2px); box-shadow: inset 0 1px 0 var(--key-hi), 0 1px 0 var(--key-shadow); }
+.key-sunk, .dl-control-sunk, .tour-tab[aria-selected="true"] { background: linear-gradient(180deg, var(--sunk-top), var(--sunk-bot)); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3), 0 1px 0 var(--key-hi); }
+.key-sunk, .dl-control-sunk { color: var(--soft); cursor: default; }
 .shutter-key { display: inline-flex; max-width: 100%; align-items: center; min-height: 3rem; padding: 0.5rem 1.625rem; border-radius: 999px;
-  background: radial-gradient(circle at 35% 25%, #F06A4E, var(--red) 60%, #AE2D18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #741C0E;
+  /* The bright spot sits on the top edge, above the label, so every pixel under the white text keeps 4.5:1 or more. */
+  background: radial-gradient(ellipse 75% 10px at 35% 0, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0)),
+              radial-gradient(circle at 35% 0, var(--red-hi), var(--red) 55%, #AE2D18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #741C0E;
   color: #FFFFFF; font-family: var(--display); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
 .shutter-key:focus-visible { outline-color: var(--ink); }
 
@@ -87,7 +90,7 @@ a.key:active, button.key:active { transform: translateY(2px); box-shadow: inset 
 
 /* Header. */
 .hd-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.625rem; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; gap: 0.75rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.625rem; }
 .brand img { border-radius: 10px; }
 .hd-nav { display: none; gap: 1.5rem; }
 .hd-nav a { color: var(--soft); text-decoration: none; font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -97,7 +100,7 @@ a.key:active, button.key:active { transform: translateY(2px); box-shadow: inset 
 .lang a { display: flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: 8px;
   background: linear-gradient(180deg, var(--key-top), var(--key-bot)); box-shadow: inset 0 1px 0 var(--key-hi), 0 2px 0 var(--key-shadow);
   color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
-.lang a[aria-current="page"] { background: linear-gradient(180deg, var(--sunk-top), var(--sunk-bot)); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35); color: var(--accent); font-weight: 700; }
+.lang a[aria-current="page"] { background: linear-gradient(180deg, var(--sunk-top), var(--sunk-bot)); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35); color: var(--accent-on-sunk); font-weight: 700; }
 .theme-toggle { width: 2.75rem; min-height: 2.75rem; padding: 0; }
 .theme-toggle[hidden] { display: none; }
 .theme-toggle .i-sun { display: none; }
@@ -124,14 +127,17 @@ section > h2 { margin-bottom: 1.25rem; }
 .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .hero-top .kicker { padding-bottom: 1.25rem; }
 .hero h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.125rem); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
-.pitch { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); color: var(--accent); }
+.pitch { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); color: var(--accent-on-body); }
 .intro { max-width: 34em; font-size: 1.1875rem; color: var(--soft); }
 .ctas { display: flex; flex-wrap: wrap; gap: 0.875rem; padding-top: 0.375rem; }
-.hero-phone { flex: 1 1 17rem; display: flex; justify-content: center; position: relative; padding-bottom: 0.75rem; }
+.hero-phone { --hero-phone-w: 15rem; flex: 1 1 17rem; display: flex; justify-content: center; position: relative; padding-bottom: 0.75rem; }
 .hero-phone .phone { width: min(15rem, 70%); }
 .shutter { position: absolute; right: max(0px, calc(50% - 12rem)); bottom: 0; width: 5.75rem; height: 5.75rem; padding: 0.5rem; border-radius: 50%;
   background: repeating-conic-gradient(#17181A 0 5deg, #3F4247 5deg 10deg); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
 .shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FF9A80, #E5442A 45%, #AE2D18); box-shadow: 0 4px 0 #741C0E; }
+
+/* Phones: the screenshot already shows the app's own red shutter, so the decorative one is dropped instead of floating beside the mockup. */
+@media (max-width: 719px) { .shutter { display: none; } }
 
 /* Phone frame around a screenshot. */
 .phone { padding: 0.5rem; border-radius: 2rem; background: var(--viewfinder); box-shadow: 0 2px 0 #050506, 0 16px 32px rgba(0, 0, 0, 0.25); }
@@ -144,28 +150,76 @@ section > h2 { margin-bottom: 1.25rem; }
 .facts .silk { line-height: 1.35; }
 .key-facts { font-size: 1rem; color: var(--soft); margin-top: -0.5rem; }
 
-/* Download. */
-.download { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 1.75rem; padding: 1.25rem; }
+/* Download: one pattern for the three items. Platform label, the control (official badge, text key, or the sunk key of a store
+   that is not open yet) and its state under it. The state lives inside the link (the checker needs it there) and is shown as a
+   block under the control. The official badges are never altered: only their box (height, margins) is set, as in the contract. */
+.download { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem 1.75rem; padding: 1.25rem; }
 .dl { max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.dl .key { font-size: 1.0625rem; min-height: 3.25rem; }
-.dl-note { flex: 1 1 14rem; font-size: 1rem; color: var(--soft); }
+.dl .download-link { --badge-height: 44px; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; max-width: 100%; text-decoration: none; border-radius: 8px; }
+.dl .download-link:focus-visible { outline-offset: 2px; }
+.dl-control { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; }
+.dl-control-key, .dl-control-sunk { min-width: 0; padding: 0.5rem 1.375rem; border-radius: 8px; font-family: var(--display); font-weight: 600; font-size: 1.0625rem; text-align: center; }
+.dl-control-sunk { display: flex; outline: 1px solid var(--hair); }
+.store-badge { display: block; width: auto; max-width: none; flex: none; }
+.store-badge-app-store { height: var(--badge-height); }
+.store-badge-play-full { height: calc(var(--badge-height) * 250 / 192); margin-block: calc(var(--badge-height) * -29 / 192); }
+.store-badge-play-inset { height: calc(var(--badge-height) * 250 / 168); margin: calc(var(--badge-height) * -41 / 168); }
+.dl .download-state { text-align: center; font-family: var(--display); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); line-height: 1.5; }
+.dl .silk { text-align: center; }
+.dl-note { flex: 1 1 14rem; align-self: center; font-size: 1rem; color: var(--soft); }
 
-/* Closed test: the three steps to become a tester, under the download keys. */
-.tester { margin-top: 1.25rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
-.tester-h h3 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); }
-.tester-h p { margin-top: 0.375rem; color: var(--soft); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-.step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; min-width: 0; padding: 1.125rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--hair); }
-.step h4 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.1875rem; line-height: 1.2; }
-.step p { margin: 0; color: var(--soft); font-size: 1.0625rem; overflow-wrap: anywhere; }
-.step .key { margin-top: auto; }
-.tester-note { margin: 0; font-size: 1rem; color: var(--soft); }
-
-/* Screenshots: a row that scrolls sideways like the film carousel. */
-.shots { list-style: none; margin: 0; padding: 0.25rem 0.25rem 1rem; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; }
-.shots li { flex: 0 0 min(12.75rem, 60vw); scroll-snap-align: start; }
-.shots figure { margin: 0; display: flex; flex-direction: column; gap: 0.875rem; }
-.shots figcaption { font-family: var(--display); font-weight: 600; font-size: 1rem; line-height: 1.3; }
+/* Screenshots: the tour. Without JS every screen is listed, picture left and text right. assets/site.js adds .tour-on (one
+   screen at a time and a row of keys to pick it, from 761 px) or .tour-swipe (a row to swipe through, text under each picture). */
+.tour { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.tour-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 2rem; }
+.slide { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.slide-fig .phone { padding: 0.375rem; border-radius: 1.5rem; }
+.slide-fig .phone img { border-radius: 1.125rem; }
+.slide-k { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.slide-k .lcd { font-size: 1rem; padding: 0.25rem 0.625rem; }
+.slide-txt h3 { font-size: 1.375rem; line-height: 1.2; text-wrap: balance; }
+.slide-txt p:last-child { max-width: 34em; margin-top: 0.625rem; color: var(--soft); font-size: 1.0625rem; }
+.tour-on { --pw: 16rem; display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(2rem, 6vw, 4.5rem); }
+.tour-on .tour-list, .tour-on .slide { display: contents; }
+.tour-on .slide-fig { grid-column: 1; grid-row: 1 / -1; width: var(--pw); }
+.tour-on .slide-fig .phone { padding: 0.5rem; border-radius: 2rem; }
+.tour-on .slide-fig .phone img { border-radius: 1.5rem; }
+.tour-on .slide-txt { grid-column: 2; grid-row: 2; align-self: start; }
+.tour-on .slide-txt h3 { font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.12; }
+.tour-on .slide-txt p:last-child { margin-top: 0.875rem; font-size: 1.1875rem; }
+.tour-on .slide-fig, .tour-on .slide-txt { opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
+.tour-on .slide.is-out > * { transform: translateY(-0.75rem); }
+.tour-on .slide.is-on > * { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.08s, transform 0.45s ease 0.08s, visibility 0s; }
+.tour-nav { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 2rem; padding-bottom: 3px; }
+.tour-tab { gap: 0.5rem; padding-inline: 0.75rem; }
+.tour-tab .n { padding: 0.125rem 0.5rem; font-size: 0.875rem; line-height: 1.15; }
+.tour-tab[aria-selected="true"] { box-shadow: inset 0 2px 3px var(--key-shadow), inset 0 -3px 0 var(--accent-on-sunk), 0 1px 0 var(--key-hi); transform: translateY(2px); }
+.tour-boot, .tour-boot * { transition: none !important; }
+/* Phones: a row to swipe through, the text under each picture. */
+/* Phones: a row of cards to swipe, one at a time. Each card is 80% wide and snaps to the centre, so the
+   neighbours peek by the same amount on both sides. The padding of the row lets the first and the last card reach the centre. The
+   cards keep wide inner margins (wider than the peek), so only the edge of a neighbour shows, never a word cut in half. */
+.tour.tour-swipe { overflow: clip; padding: 1.25rem 0 1rem; }
+.tour-swipe .tour-list { display: flex; gap: 0.625rem; margin: 0; padding: 0 10% 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; container-type: inline-size; }
+.tour-swipe .tour-list::-webkit-scrollbar { display: none; }
+.tour-swipe .tour-list:focus-visible { outline-offset: -3px; }
+.tour-swipe .slide { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 1.75rem 1.25rem; padding-inline: max(1.75rem, calc(12.5cqw - 0.5rem)); border-radius: 12px; background: var(--bg); border: 1px solid var(--hair);
+  scroll-snap-align: center; scroll-snap-stop: always; }
+.tour-swipe .slide-fig .phone { width: min(100%, 15rem); margin-inline: auto; padding: 0.5rem; border-radius: 2rem; }
+.tour-swipe .slide-fig .phone img { border-radius: 1.5rem; }
+.tour-swipe .slide-txt h3 { font-size: 1.375rem; }
+/* The neighbours are dimmed, so they read as "next" and "previous" (browsers with scroll-linked animations; elsewhere only the edge shows). */
+@keyframes slide-focus { 0%, 30% { opacity: 0.45; } 50% { opacity: 1; } 70%, 100% { opacity: 0.45; } }
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) { .tour-swipe .slide { animation: slide-focus linear both; animation-timeline: view(inline); } }
+}
+/* "Swipe" and where you are: added by assets/site.js, next to the row. */
+.tour-hint { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 0.75rem 0 0; }
+.tour-dots { display: flex; gap: 0.5rem; }
+.tour-dots span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--hair); box-shadow: inset 0 0 0 1px var(--soft); }
+.tour-dots span.is-on { background: var(--accent-on-sunk); box-shadow: none; }
+@media (max-width: 760px) { .tour:not(.tour-swipe) .slide { grid-template-columns: minmax(0, 1fr); } .tour:not(.tour-swipe) .slide-fig { max-width: 11rem; } }
+@media (prefers-reduced-motion: reduce) { .tour *, .tour *::before, .tour *::after { transition: none !important; } .tour-tab[aria-selected="true"] { transform: none; } }
 
 /* Features: film cartridges with the band colour of a film. */
 .features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); gap: 1.25rem; }
@@ -216,14 +270,17 @@ section > h2 { margin-bottom: 1.25rem; }
 .privacy-text { flex: 1 1 26rem; min-width: 0; display: flex; flex-direction: column; gap: 0.75rem; }
 .privacy-text p { color: var(--soft); }
 .privacy-text a { font-weight: 600; }
+/* Links that stand on their own line are at least 44 px high; long ones may break anywhere. */
+.ft-links a, .ft-author a, .crumbs a, .privacy-text a, .more a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; }
+.privacy-text a, .more a { overflow-wrap: anywhere; }
 .strong-link { font-family: var(--display); font-size: 1.0625rem; }
 
 /* Support. */
 #support > h3 { margin-bottom: 0.75rem; }
-.faq details { padding: 1.125rem 1.375rem; border-bottom: 1px solid var(--hair); }
+.faq details { padding: 0; border-bottom: 1px solid var(--hair); }
 .faq details:last-child { border-bottom: 0; }
-.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.1875rem; }
-.faq details p { margin-top: 0.625rem; color: var(--soft); }
+.faq summary { cursor: pointer; min-height: 2.75rem; padding: 1.125rem 1.375rem; font-family: var(--display); font-weight: 600; font-size: 1.1875rem; }
+.faq details p { margin: 0; padding: 0 1.375rem 1.125rem; color: var(--soft); }
 .more { margin-top: 1.25rem; color: var(--soft); }
 .more a { font-weight: 600; }
 
@@ -235,29 +292,96 @@ section > h2 { margin-bottom: 1.25rem; }
 .ft-author a { color: var(--ink); }
 .ft-small { font-size: 0.875rem; color: var(--soft); }
 .ft-brand { display: flex; flex-direction: column; gap: 0.375rem; }
-.ft-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 1rem; }
+.ft-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; font-size: 1rem; }
 .ft-links a { color: var(--ink); }
+.ft-links .ft-small { display: block; }
 .ft-note { align-self: flex-end; font-family: var(--display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
 
 /* Privacy page. */
 .doc { max-width: 52rem; padding-top: clamp(1.5rem, 5vw, 3.5rem); padding-bottom: 5rem; }
-.crumbs { font-size: 0.9375rem; color: var(--soft); margin-bottom: 1rem; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; font-size: 0.9375rem; color: var(--soft); margin-bottom: 0.5rem; white-space: pre; }
 .crumbs a { font-weight: 600; }
 .doc h1 { font-size: clamp(2.125rem, 1.6rem + 2.5vw, 3.375rem); line-height: 1.05; }
 .docmeta { margin-top: 0.875rem; color: var(--soft); }
 .privacy-fallback { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: var(--plate); border: 1px solid var(--hair); }
-.prose { margin-top: 2.25rem; }
+.prose { margin-top: 2.25rem; overflow-wrap: break-word; }
+.prose a { overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 1rem; }
-.prose h2 { font-size: 1.375rem; margin-top: 2.25rem; color: var(--soft); }
-.prose h3 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hair); }
+.prose h2 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); color: var(--ink); margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hair); }
+.prose h3 { font-size: 1.25rem; margin-top: 1.75rem; padding-top: 0; border-top: 0; }
 .prose h4 { font-size: 1.1875rem; margin-top: 1.75rem; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: 0.375rem; }
 .prose code { font-size: 0.92em; padding: 0.05em 0.3em; border-radius: 4px; background: var(--plate); border: 1px solid var(--hair); overflow-wrap: anywhere; }
-.prose table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45;
-  border: 1px solid var(--hair); border-radius: 12px; background: var(--plate); }
+.prose .table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--hair); border-radius: 12px; background: var(--plate); }
+.prose table { border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
 .prose th, .prose td { padding: 0.75rem 0.875rem; text-align: left; vertical-align: top; min-width: 11rem; border-top: 1px solid var(--hair); }
 .prose th { font-family: var(--display); font-weight: 700; background: var(--key-bot); border-top: 0; }
+
+/* The table of contents of the policy (generated from its sections). */
+.privacy-toc { margin-top: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--plate); }
+.privacy-toc h2 { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.privacy-toc ul { margin: 0.625rem 0 0; padding-left: 1.3em; columns: 2 16rem; column-gap: 2rem; }
+.privacy-toc li { break-inside: avoid; }
+.privacy-toc a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0.375rem; }
+
+/* Small screens. */
+@media (max-width: 600px) {
+  /* Shorter hero: tighter spacing, the duplicated "10" LCD (the facts below say it) is hidden, the facts form a 2x2 grid. */
+  .body { gap: 1.25rem; }
+  .hero { gap: 1.5rem; }
+  .hero-text { gap: 0.875rem; }
+  .hero-top .lcd-unit { display: none; }
+  .hero-top .kicker { padding-bottom: 0; }
+  .ctas { flex-direction: column; max-width: 24rem; }
+  .ctas > a { width: 100%; justify-content: center; text-align: center; }
+  .hero-phone { --hero-phone-w: 14rem; min-width: 0; }
+  .hero-phone .phone { width: min(var(--hero-phone-w), 100%); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.875rem; padding-top: 1.25rem; }
+  .facts .lcd { font-size: 1.1875rem; }
+  .facts .silk { font-size: 0.875rem; }
+
+  /* One side padding for every remaining panel. */
+  .body, .download, .tour, .cartridge, .privacy { padding-inline: 1rem; }
+  .faq summary { padding-inline: 1rem; }
+  .faq details p { padding-inline: 1rem; }
+
+  /* Downloads: the same box for the three controls, one under another. */
+  .download { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .dl { width: 100%; }
+  .dl-control { width: 100%; }
+  .crumbs a { min-width: 2.75rem; }
+  /* Policy page: version and e-mail on two lines, without the dot between them. */
+  .docmeta { display: flex; flex-direction: column; align-items: flex-start; }
+  .docmeta-sep { display: none; }
+  .docmeta a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; overflow-wrap: anywhere; }
+
+  /* Privacy table: each row becomes a block and every cell is preceded by its column header (data-label, added by
+     the generator). Only tables that carry data-label are stacked; without it the table keeps its scrolling layout,
+     so no value is ever shown without its header. The header row is hidden visually but stays for screen readers. */
+  .prose .table-wrap:has(td[data-label]) { overflow: visible; border: 0; background: none; border-radius: 0; }
+  .prose table:has(td[data-label]) { display: block; }
+  .prose table:has(td[data-label]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .prose table:has(td[data-label]) :is(tbody, tr, td) { display: block; }
+  .prose table:has(td[data-label]) tr { margin-top: 1rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--plate); overflow: hidden; }
+  .prose table:has(td[data-label]) tbody tr:first-child { margin-top: 0; }
+  .prose table:has(td[data-label]) td { min-width: 0; padding: 0.75rem 1rem; overflow-wrap: anywhere; }
+  .prose table:has(td[data-label]) td:first-child { border-top: 0; font-weight: 600; background: var(--key-bot); }
+  .prose td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.125rem; font-family: var(--display);
+    font-weight: 600; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+}
+
+@media (max-width: 380px) {
+  /* Header: the second row is spelled out, so the tools do not float to the right under the brand. */
+  .hd-in { gap: 0.75rem; padding-block: 1rem; }
+  .hd-tools { flex-basis: 100%; margin-left: 0; justify-content: space-between; }
+}
+@media (max-width: 360px) {
+  .facts .lcd { font-size: 1rem; padding-inline: 0.5rem; min-height: 2rem; }
+  /* Disposable: the counter and the shutter stay in one row. */
+  .kraft-art { gap: 0.75rem; }
+  .kraft-art .counter, .kraft-art .paper-shutter { flex-shrink: 0; }
+}
 
 /* 404. */
 .nf { padding-block: clamp(2.5rem, 8vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
@@ -265,4 +389,4 @@ section > h2 { margin-bottom: 1.25rem; }
 .lcd-big { font-size: 3rem; }
 .nf-links { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
 
-@media (forced-colors: active) { .key, .lang a, .lcd, .plate, .cartridge { border: 1px solid ButtonText; } }
+@media (forced-colors: active) { .key, .lang a, .lcd, .plate, .cartridge { border: 1px solid ButtonText; } .tour-tab[aria-selected="true"] { border-width: 3px; } }

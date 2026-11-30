@@ -1,6 +1,6 @@
 # Política de privacidad
 
-*Última actualización: 2026-11-16. Se aplica a Diapo para Android e iOS, en todas sus versiones.*
+*Última actualización: 2026-11-20 · Se aplica a Diapo para Android e iOS, en todas sus versiones.*
 
 Diapo es una cámara de película: eliges una película, la ves en directo en el visor y disparas. Es gratuita, funciona sin conexión y todo lo que hace ocurre en tu dispositivo. Esta política explica en pocas palabras qué datos se tratan, cuáles no y qué derechos tienes.
 
@@ -8,11 +8,11 @@ Diapo es una cámara de película: eliges una película, la ves en directo en el
 
 Responsable del tratamiento: Daniel Mont Ferrandiz. Contacto: diapo@mainshai.com.
 
-En la práctica, el responsable no recibe ningún dato tuyo: la app no se comunica con nadie, salvo para pedirle a la tienda su ventana de valoración (ver «Valoraciones en la tienda»), y esa petición no lleva datos tuyos. Lo indicamos para que sepas a quién dirigirte.
+En la práctica, el responsable no recibe ningún dato tuyo a través de la app: la app no se comunica con nadie, salvo para pedirle a la tienda su ventana de valoración (ver «Valoraciones en la tienda»), y esa petición no lleva datos tuyos. Solo recibe lo que tú decidas mandarle por correo (ver «Si nos escribes»). Si nos escribes, Cloudflare reenvía el mensaje a Gmail y guardamos una copia en Proton. Resend envía nuestra respuesta sin seguimiento de aperturas ni de clics y conserva una copia y su registro de entrega. Lo indicamos para que sepas a quién dirigirte.
 
 ## Qué datos se tratan y cuáles no
 
-Todo el tratamiento ocurre en tu dispositivo, dentro de la app, y lo decides tú.
+Todo el tratamiento que hace la app ocurre en tu dispositivo y lo decides tú.
 
 | Datos | Para qué | Dónde se quedan |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Todo el tratamiento ocurre en tu dispositivo, dentro de la app, y lo decides tú
 Lo que la app **no hace**:
 
 - No tiene cuentas ni registro, y no pide ningún dato personal.
-- No se conecta a internet. Las versiones publicadas no declaran el permiso de red de Android (`INTERNET`), así que no pueden conectarse a internet. El código de la app es abierto (https://github.com/dferrandizmont/diapo), así que cualquiera puede comprobarlo en su manifiesto de Android. iOS no tiene un permiso de red que una app pueda dejar de declarar, así que ahí no existe esa garantía del sistema; pero la versión de iOS tampoco contiene código que se conecte a internet (la ventana de valoración la muestra y la gestiona iOS), y cualquiera puede comprobarlo en el mismo código abierto. No hay analítica, informes de errores, rastreadores ni publicidad.
+- No se conecta a internet. Las versiones publicadas no declaran el permiso de red de Android (`INTERNET`), así que no pueden conectarse a internet. El código de la app es abierto (https://github.com/dferrandizmont/diapo), así que cualquiera puede comprobarlo en su manifiesto de Android. iOS no tiene un permiso de red que una app pueda dejar de declarar, así que ahí no existe esa garantía del sistema; pero la versión de iOS tampoco contiene código que se conecte a internet (la ventana de valoración la muestra y la gestiona iOS), y cualquiera puede comprobarlo en el mismo código abierto. No hay analítica, informes de errores, rastreadores ni publicidad en la app; lo que pasa con nuestras respuestas de correo se explica en «Si nos escribes».
 - No usa el micrófono. Solo usa la ubicación si activas «Guardar la ubicación», y nunca en segundo plano.
 - No recorre tu galería: solo ve las fotos que ella misma ha guardado y las que tú eliges al importar.
 - No comparte datos con nadie. Si tocas Compartir, la foto se entrega a la app que elijas mediante el menú del sistema; a partir de ahí se aplica la política de esa app. Si valoras la app, tu valoración la recibe la tienda directamente, no nosotros.
@@ -65,19 +65,36 @@ Si una foto no se puede terminar de guardar (por ejemplo, porque la app se cerr�
 
 Las fotos de tu galería siguen las copias de seguridad que tengas configuradas en el dispositivo (Google Fotos, iCloud u otras); eso lo decides tú, no la app. Los datos privados de la app (ajustes, registro de fotos, contadores de valoración y fotos de carretes sin revelar con su clave) quedan excluidos de las copias de seguridad en la nube y de la transferencia a un móvil nuevo: la clave solo existe en este dispositivo, así que en un móvil nuevo la app empieza de cero.
 
+## Si nos escribes
+
+Si escribes a diapo@mainshai.com, usamos tu dirección de correo, tu nombre si lo pones y lo que nos cuentes para contestarte y resolver lo que nos preguntas. Si ejerces un derecho de protección de datos, tratamos tu solicitud para cumplir las obligaciones que nos impone el RGPD (art. 6.1.c). Si necesitamos conservar una conversación por una reclamación, lo hacemos por nuestro interés legítimo en formularla, ejercerla o defendernos frente a ella (art. 6.1.f), durante el tiempo necesario para ello. No hace falta que nos mandes fotos ni otros datos personales: para avisarnos de un fallo, basta con que nos cuentes qué hiciste, qué pasó y qué modelo de móvil tienes.
+
+Por el camino intervienen estos proveedores:
+
+- **Cloudflare** (Cloudflare, Inc., Estados Unidos) recibe el mensaje en nuestro dominio y lo reenvía al momento a nuestro buzón de Gmail. No guarda el mensaje, pero sí un registro técnico del reenvío (remitente, destinatario, asunto, fecha y resultado). Lo conserva durante el plazo que fija su servicio, que no hemos podido confirmar, igual que las opciones para borrarlo; si nos pides la supresión, trasladaremos también la solicitud a Cloudflare y te informaremos del resultado.
+- **Google** (Gmail; Google Ireland Limited) es el buzón donde leemos tu mensaje, te respondemos y guardamos la conversación.
+- **Proton** (Proton AG, Suiza) guarda una copia de los mensajes que recibimos, como respaldo. Desde ahí no respondemos.
+- **Resend** (Plus Five Five, Inc., Estados Unidos) envía nuestras respuestas, por lo que trata su contenido. Las envía desde sus servidores de Irlanda, pero guarda los datos en Estados Unidos: una copia de cada respuesta (que puede incluir tu mensaje, si va citado debajo) y su registro de envío (destinatario, asunto, fecha y si se entregó). Según Resend, conserva cada respuesta y su registro de envío durante 30 días desde el envío, y sus copias de seguridad se conservan durante siete días. Tenemos desactivado el seguimiento de aperturas y de clics: nuestras respuestas no llevan ninguna imagen de seguimiento y sus enlaces no se cambian. Resend usa sus propios subencargados (por ejemplo, Amazon Web Services para el envío), en Estados Unidos; la lista está en https://resend.com/legal/subprocessors.
+
+**Brevo, hasta el 20 de noviembre de 2026.** Hasta esa fecha, esta política decía que las respuestas salían por Brevo (Sendinblue SAS, que opera como Brevo, Francia), que añade a los correos una imagen invisible (un píxel) que registra si se abren y cambia los enlaces por otros suyos que registran si se pulsan. Antes del cambio a Resend, desde diapo@mainshai.com solo se enviaron por Brevo pruebas del titular, ninguna respuesta a quien nos escribiera. Brevo conserva el registro de esas pruebas y lo borra automáticamente doce meses después de cada envío (el borrado puede tardar hasta un día más). Vamos a pedir a Brevo que borre antes ese historial y a cerrar la cuenta.
+
+Cloudflare y Google pueden tratar estos datos en Estados Unidos. Cloudflare, Inc. y Google LLC están adheridas al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework; decisión de adecuación de la Comisión Europea de 10 de julio de 2023), y el acuerdo de tratamiento de datos de Cloudflare incluye además cláusulas contractuales tipo. Proton está en Suiza, país con decisión de adecuación de la Comisión Europea. Resend trata las respuestas como encargado del tratamiento, con el acuerdo de tratamiento de datos (art. 28 del RGPD) que se aplica a todas sus cuentas (https://resend.com/legal/dpa), y las guarda con su registro en Estados Unidos, aunque el envío salga de Irlanda; esa transferencia se ampara en la adhesión de Resend al Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea (módulo 2) que incorpora ese acuerdo; también puedes pedirnos información en el correo de contacto. Brevo, el servicio previsto hasta el 20 de noviembre de 2026, es una empresa francesa y, según su documentación, aloja los datos en la Unión Europea.
+
+Guardamos la conversación en Gmail y la copia en Proton como máximo un año desde el último mensaje de la conversación, salvo que necesitemos conservarlas más tiempo para atender una reclamación. Hacemos una limpieza cada tres meses y en cada una borramos lo que cumpliría el año antes de la siguiente. Según Resend, conserva cada respuesta y su registro de envío durante 30 días desde el envío, y sus copias de seguridad se conservan durante siete días. Si procede la supresión, borramos los mensajes de Gmail y Proton y pedimos a Resend que elimine las respuestas y los registros de envío que aún conserve (solo se puede pidiéndoselo a su servicio de ayuda). Si debemos conservar algún dato, te explicaremos cuál y por qué.
+
 ## Base jurídica
 
-El único tratamiento ocurre en tu dispositivo, por tu decisión, al usar la app. En los términos del Reglamento (UE) 2016/679, Reglamento General de Protección de Datos (RGPD), y de la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), el responsable no recoge, almacena ni accede a datos personales tuyos.
+El tratamiento de la app ocurre en tu dispositivo, por tu decisión, al usarla. En los términos del Reglamento (UE) 2016/679, Reglamento General de Protección de Datos (RGPD), y de la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), el responsable no recoge, almacena ni accede a datos personales tuyos a través de la app. Si nos escribes, tratamos tu dirección y tu mensaje para responderte, sobre la base de tu solicitud y de nuestro interés legítimo en atenderla (artículo 6.1.f del RGPD). Si ejerces un derecho de protección de datos, tratamos tu solicitud para cumplir las obligaciones que nos impone el RGPD (artículo 6.1.c); si necesitamos conservar una conversación por una reclamación, lo hacemos por nuestro interés legítimo en formularla, ejercerla o defendernos frente a ella (artículo 6.1.f), durante el tiempo necesario.
 
 ## Tus derechos
 
-Tienes derecho a acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y a su portabilidad. Como el responsable no tiene ningún dato tuyo, no puede atender esas solicitudes: todo está en tu dispositivo y lo controlas directamente (borrar fotos desde la galería, borrar los datos de la app, desinstalar, desactivar «Guardar la ubicación» o retirar el permiso; la ubicación ya escrita en una foto sigue en ella hasta que borres la foto). Si tienes dudas, escribe a diapo@mainshai.com. Los derechos sobre una valoración publicada se ejercen ante la tienda (Google o Apple).
+Tienes derecho a acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y a su portabilidad. Los datos que trata la app no los tiene el responsable, así que sobre ellos no puede atender esas solicitudes: todo está en tu dispositivo y lo controlas directamente (borrar fotos desde la galería, borrar los datos de la app, desinstalar, desactivar «Guardar la ubicación» o retirar el permiso; la ubicación ya escrita en una foto sigue en ella hasta que borres la foto). Sobre los correos que nos hayas mandado, puedes ejercer esos derechos escribiendo a diapo@mainshai.com, y te responderemos en el plazo de un mes. Los derechos sobre una valoración publicada se ejercen ante la tienda (Google o Apple).
 
 Si consideras que tus derechos no se respetan, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD), www.aepd.es, o ante la autoridad de control de tu país.
 
 ## Menores
 
-La app no está dirigida a menores, pero sabemos que muchas familias fotografían a sus hijos. Por eso lo decimos sin rodeos: las fotos que haces no salen de tu dispositivo; la app no las analiza ni las envía a ningún sitio. Una vez en tu galería, dependen de los permisos que tú des a otras apps y de tus copias de seguridad. No recogemos datos de nadie, menores incluidos. Si activas «Guardar la ubicación», recuerda que la foto lleva el lugar donde se hizo cuando la compartes.
+La app no está dirigida a menores, pero sabemos que muchas familias fotografían a sus hijos. Por eso lo decimos sin rodeos: las fotos que haces no salen de tu dispositivo; la app no las analiza ni las envía a ningún sitio. Una vez en tu galería, dependen de los permisos que tú des a otras apps y de tus copias de seguridad. La app no recoge datos de nadie, menores incluidos. Si activas «Guardar la ubicación», recuerda que la foto lleva el lugar donde se hizo cuando la compartes.
 
 ## Cambios
 

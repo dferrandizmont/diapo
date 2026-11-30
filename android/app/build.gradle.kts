@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "es.diapo.app"
+        applicationId = "es.diapo.android"
         minSdk = 26
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

@@ -1,4 +1,4 @@
-appId: es.diapo.app
+appId: es.diapo.android
 ---
 - runFlow: common/start_camera.yaml
 - tapOn: "Cargar carrete"
@@ -27,7 +27,10 @@ appId: es.diapo.app
 - assertVisible: ".*Fotograma 1.*"
 - assertNotVisible: ".*Fotograma 3.*"
 - tapOn: ".*Fotograma 1.*"
-- assertVisible: "Foto 1 de 2"
+# Frame 2 may still be developing on a slow emulator: the viewer counts it then.
+- extendedWaitUntil:
+    visible: "Foto 1 de 2"
+    timeout: 60000
 - assertVisible: "Compartir"
 - back
 - assertVisible: ".*Fotograma 2.*"

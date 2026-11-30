@@ -1,4 +1,4 @@
-appId: es.diapo.app
+appId: es.diapo.android
 ---
 # 0.1.0: a new user goes straight to the camera; the swipe hint may show.
 - launchApp:

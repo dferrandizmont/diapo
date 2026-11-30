@@ -1,6 +1,7 @@
 {% extends 'base/layout.html.j2' %}
 {% from 'base/screenshots.html.j2' import picture %}
 {% from 'base/faq.html.j2' import faq %}
+{% from 'base/downloads.html.j2' import download %}
 {#- Design "A + desechable": the whole page is the plastic compact of design A; only the disposable camera block, inside
     the features, switches to the kraft cardboard and paper of design C, as the app does in the disposable mode. -#}
 {% block content %}{% set disposable_index = 3 %}
@@ -22,7 +23,7 @@
       <p class="ctas"><a class="shutter-key" href="#download">{{ c.cta_download }}</a><a class="key" href="#features">{{ c.cta_features }}</a></p>
     </div>
     <div class="hero-phone">
-      <div class="phone">{{ picture(shots[0], true, "(max-width: 600px) 60vw, 270px") }}</div>
+      <div class="phone">{{ picture(shots[0], true, "(max-width: 600px) 224px, 240px") }}</div>
       <span class="shutter" aria-hidden="true"><span></span></span>
     </div>
   </div>
@@ -37,38 +38,28 @@
   <div class="plate download">
     {% for item in site.downloads %}<div class="dl">
       <p class="silk">{{ t.android if item.kind in ['play', 'apk', 'fdroid'] else t.ios }}</p>
-      {% if item.state == 'soon' %}<span class="key key-sunk">{{ t[item.kind] }} · {{ t[item.state] }}</span>
-      {% else %}<a class="key" href="{{ item.url }}">{{ t[item.kind] }} · {{ t[item.state] }}</a>{% endif %}
+      {#- Local override of the shared macro (base/downloads.html.j2): label, control, state under it, the same for the three. -#}
+      {{ download(item, t, lang) }}
     </div>{% endfor %}
     <p class="dl-note">{{ c.download_note }}</p>
   </div>
-  {% for item in site.downloads %}{% if item.kind == 'play' and item.state == 'closed_test' %}{% set tt = c.tester %}{% set tester_urls = [c.testers_group_url, item.url] %}
-  <div class="plate tester">
-    <div class="tester-h">
-      <h3>{{ tt.title }}</h3>
-      <p>{{ tt.lead }}</p>
-    </div>
-    <ol class="steps">
-      {% for step in tt.steps %}<li class="step">
-        <span class="lcd" aria-hidden="true">{{ loop.index }}</span>
-        <h4>{{ step.title }}</h4>
-        <p>{{ step.text }}</p>
-        {% if loop.index0 < tt.links | length %}<a class="key" href="{{ tester_urls[loop.index0] }}">{{ tt.links[loop.index0] }}</a>{% endif %}
-      </li>{% endfor %}
-    </ol>
-    <p class="tester-note">{{ tt.days }}</p>
-  </div>
-  {% endif %}{% endfor %}
 </section>
 
 <section id="screenshots" aria-labelledby="h-shots">
   <h2 id="h-shots">{{ t.screenshots }}</h2>
-  <ul class="shots">
-    {% for shot in shots %}<li><figure>
-      <div class="phone">{{ picture(shot, loop.first, "(max-width: 600px) 52vw, 204px") }}</div>
-      <figcaption>{{ c.screenshot_captions[site.screenshots[loop.index0]] }}</figcaption>
-    </figure></li>{% endfor %}
-  </ul>
+  {#- Without JS every screen is listed, picture and text side by side. assets/site.js turns the list into one screen at a time with a row of keys to choose it (from 761 px) or cards to swipe, with a hint and dots (phones). -#}
+  <div class="tour plate" data-tour data-label="{{ c.shots_label }}" data-hint="{{ c.shots_hint }}">
+    <ol class="tour-list">
+      {% for shot in shots %}{% set name = site.screenshots[loop.index0] %}{% set tx = c.screenshot_texts[name] %}<li class="slide">
+        <div class="slide-fig"><div class="phone">{{ picture(shot, loop.first, "(max-width: 760px) 70vw, 240px") }}</div></div>
+        <div class="slide-txt">
+          <p class="slide-k"><span class="lcd" aria-hidden="true">{{ '%02d' | format(loop.index) }}</span><span class="silk">{{ tx.title }}</span></p>
+          <h3>{{ c.screenshot_captions[name] }}</h3>
+          <p>{{ tx.text }}</p>
+        </div>
+      </li>{% endfor %}
+    </ol>
+  </div>
 </section>
 
 <section id="features" aria-labelledby="h-features">
@@ -104,9 +95,10 @@
     <p class="silk">{{ c.privacy_kicker }}</p>
   </div>
   <div class="privacy-text">
-    <h2 id="h-privacy">{{ c.privacy_title }}</h2>
+    <h2 id="h-privacy">{{ c.privacy_heading }}</h2>
     {% for sentence in c.privacy_summary %}<p>{{ sentence }}</p>{% endfor %}
-    <p>{{ c.privacy_code }} <a href="{{ site.repo_url }}">{{ c.privacy_code_link }}</a></p>
+    <p>{{ c.privacy_code }}</p>
+    <p><a href="{{ site.repo_url }}">{{ c.privacy_code_link }}</a></p>
     <p><a class="strong-link" href="{{ route(lang, true) }}">{{ t.privacy_full }}</a></p>
   </div>
 </section>

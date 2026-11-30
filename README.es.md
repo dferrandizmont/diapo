@@ -18,30 +18,17 @@ Diapo es una cámara de película para tu móvil. Eliges la película antes de d
 ## Descargas
 
 <p>
-  <a href="https://play.google.com/apps/testing/es.diapo.app"><img src="https://img.shields.io/badge/Google_Play-Beta-414141?logo=googleplay&amp;style=for-the-badge" alt="Beta en Google Play"></a>
+  <img src="https://img.shields.io/badge/Google_Play-Pr%C3%B3ximamente-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: próximamente">
   <a href="https://github.com/dferrandizmont/diapo/releases/latest"><img src="https://img.shields.io/badge/Disponible_en-GitHub-181717?logo=github&amp;style=for-the-badge" alt="Disponible en GitHub"></a>
   <img src="https://img.shields.io/badge/App_Store-Pr%C3%B3ximamente-414141?logo=appstore&amp;style=for-the-badge" alt="App Store: próximamente">
 </p>
 
-Por ahora solo Android: en prueba cerrada en Google Play y como APK en GitHub. La App Store llegará pronto. Diapo está disponible en español, catalán e inglés.
-
-<details>
-<summary>Únete a la beta de Google Play</summary>
-
-Diapo está en prueba cerrada en Google Play y cualquiera puede apuntarse:
-
-1. Únete al grupo de testers: [diapo-testers](https://groups.google.com/g/diapo-testers). Con tu cuenta de Google, pulsa «Unirse al grupo».
-2. Acepta la prueba desde el móvil o el ordenador: [play.google.com/apps/testing/es.diapo.app](https://play.google.com/apps/testing/es.diapo.app).
-3. Instala Diapo desde Google Play. Se actualizará sola.
-
-Si puedes, quédate en la prueba al menos 14 días y haz alguna foto de vez en cuando: Google exige 12 testers durante 14 días para publicarla para todo el mundo. Los comentarios, a diapo@mainshai.com.
-
-</details>
+Por ahora solo Android, como APK en GitHub. Google Play y la App Store llegarán pronto. Diapo está disponible en español, catalán e inglés.
 
 <details>
 <summary>Instala el APK desde GitHub</summary>
 
-También puedes descargar el APK de la [última versión](https://github.com/dferrandizmont/diapo/releases/latest) e instalarlo a mano (hay que permitir «instalar aplicaciones de origen desconocido» cuando Android lo pida). Su SHA-256 se publica junto a él. Va firmado con la misma clave que la versión de Google Play, así que una actualiza a la otra sin desinstalar y sin perder tus fotos; Android solo no deja volver a una versión más antigua.
+Descarga el APK de la [última versión](https://github.com/dferrandizmont/diapo/releases/latest) e instálalo a mano (hay que permitir «instalar aplicaciones de origen desconocido» cuando Android lo pida). Su SHA-256 se publica junto a él. Va firmado con la misma clave que la versión de Google Play, así que una actualiza a la otra sin desinstalar y sin perder tus fotos; Android solo no deja volver a una versión más antigua. Si usabas Diapo antes de la versión 0.1.3, revela tus carretes en la aplicación antigua antes de desinstalarla.
 
 </details>
 
@@ -109,6 +96,13 @@ Verás `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFIC
 [Política de privacidad](https://diapo.mainshai.com/privacy/) · [Web](https://diapo.mainshai.com/) · Soporte: **diapo@mainshai.com**.
 
 ## Novedades
+
+**0.1.1** · 2026-11-16
+
+- «Invítame a un café» en ajustes abre Ko-fi en el navegador en Android; la app sigue sin permiso de internet.
+- En catalán, los carretes ahora se llaman «rodet».
+- Con el texto del sistema ampliado, el nombre de la película se reduce para caber.
+- Deslizar las películas oculta la pista que explica el gesto y ya no vuelve a aparecer.
 
 Mira [CHANGELOG.md](CHANGELOG.md) o las [versiones](https://github.com/dferrandizmont/diapo/releases).
 

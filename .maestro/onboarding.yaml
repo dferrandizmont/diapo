@@ -1,4 +1,4 @@
-appId: es.diapo.app
+appId: es.diapo.android
 ---
 # 0.1.0: the tutorial is reached from Settings > "Cómo funciona".
 - runFlow: common/start_camera.yaml

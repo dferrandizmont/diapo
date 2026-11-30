@@ -18,30 +18,17 @@ Diapo és una càmera de pel·lícula per al mòbil. Tries la pel·lícula abans
 ## Baixades
 
 <p>
-  <a href="https://play.google.com/apps/testing/es.diapo.app"><img src="https://img.shields.io/badge/Google_Play-Beta-414141?logo=googleplay&amp;style=for-the-badge" alt="Beta a Google Play"></a>
+  <img src="https://img.shields.io/badge/Google_Play-Aviat-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: aviat">
   <a href="https://github.com/dferrandizmont/diapo/releases/latest"><img src="https://img.shields.io/badge/Disponible_a-GitHub-181717?logo=github&amp;style=for-the-badge" alt="Disponible a GitHub"></a>
   <img src="https://img.shields.io/badge/App_Store-Aviat-414141?logo=appstore&amp;style=for-the-badge" alt="App Store: aviat">
 </p>
 
-Per ara només Android: en prova tancada a Google Play i com a APK a GitHub. L'App Store arribarà aviat. Diapo està disponible en castellà, català i anglès.
-
-<details>
-<summary>Uneix-te a la beta de Google Play</summary>
-
-Diapo és en prova tancada a Google Play i s'hi pot apuntar qualsevol persona:
-
-1. Uneix-te al grup de testers: [diapo-testers](https://groups.google.com/g/diapo-testers). Amb el teu compte de Google, prem «Uneix-te al grup».
-2. Accepta la prova des del mòbil o l'ordinador: [play.google.com/apps/testing/es.diapo.app](https://play.google.com/apps/testing/es.diapo.app).
-3. Instal·la Diapo des de Google Play. S'actualitzarà sola.
-
-Si pots, queda't a la prova almenys 14 dies i fes alguna foto de tant en tant: Google exigeix 12 testers durant 14 dies per publicar-la per a tothom. Els comentaris, a diapo@mainshai.com.
-
-</details>
+Per ara només Android, com a APK a GitHub. Google Play i l'App Store arribaran aviat. Diapo està disponible en castellà, català i anglès.
 
 <details>
 <summary>Instal·la l’APK des de GitHub</summary>
 
-També pots baixar l'APK de l'[última versió](https://github.com/dferrandizmont/diapo/releases/latest) i instal·lar-lo a mà (cal permetre «instal·lar aplicacions d'origen desconegut» quan Android ho demani). El seu SHA-256 es publica al costat. Està signat amb la mateixa clau que la versió de Google Play, així que l'una actualitza l'altra sense desinstal·lar i sense perdre les teves fotos; Android només no deixa tornar a una versió més antiga.
+Baixa l'APK de l'[última versió](https://github.com/dferrandizmont/diapo/releases/latest) i instal·la'l a mà (cal permetre «instal·lar aplicacions d'origen desconegut» quan Android ho demani). El seu SHA-256 es publica al costat. Està signat amb la mateixa clau que la versió de Google Play, així que l'una actualitza l'altra sense desinstal·lar i sense perdre les teves fotos; Android només no deixa tornar a una versió més antiga. Si feies servir Diapo abans de la versió 0.1.3, revela els teus rodets a l'aplicació antiga abans de desinstal·lar-la.
 
 </details>
 
@@ -109,6 +96,13 @@ Veuràs `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFI
 [Política de privacitat](https://diapo.mainshai.com/privacy/) · [Web](https://diapo.mainshai.com/) · Suport: **diapo@mainshai.com**.
 
 ## Novetats
+
+**0.1.1** · 2026-11-16
+
+- «Convida'm a un cafè» als ajustos obre Ko-fi al navegador a Android; l'app continua sense permís d'internet.
+- Ara es fa servir «rodet» a tots els textos en català.
+- Amb el text del sistema ampliat, el nom de la pel·lícula es redueix per cabre-hi.
+- Lliscar per les pel·lícules amaga la pista que explica el gest i ja no torna a aparèixer.
 
 Mira [CHANGELOG.md](CHANGELOG.md) o les [versions](https://github.com/dferrandizmont/diapo/releases).
 

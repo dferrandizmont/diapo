@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## [0.1.3] - 2026-11-30
+
+### Changed
+
+- Diapo is now a new Android app. It installs separately from the old one;
+  gallery photos stay, but undeveloped rolls do not move. Develop them first.
+
+- The privacy policy explains what happens to an email you send to
+  diapo@mainshai.com: who receives and forwards it, where it is kept, how
+  replies are sent and for how long it is kept.
+- Privacy policy (20 November 2026): our support replies are now sent through
+  Resend, with open and click tracking turned off (no tracking pixel, links left
+  unchanged); Resend keeps a copy of each reply and its sending log for 30 days.
+  Brevo, which added a tracking pixel and rewrote links, was only ever used for the
+  owner's test emails; the policy explains what remains there and when it is deleted.
+
 ## [0.1.2] - 2026-11-17
 
 ### Fixed

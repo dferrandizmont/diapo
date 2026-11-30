@@ -20,8 +20,9 @@ from the keystore backup.
 The app is enrolled in **Play App Signing** with this same key as its app
 signing key (checked on 2026-11-16: the universal APK Google Play serves for
 build 7 and the GitHub APK both have the certificate SHA-256
-`11:F0:F9:73:9F:4C:F0:91:7B:76:C2:8C:B2:F5:BC:B2:15:96:2D:09:E2:A9:D0:37:E5:59:1E:1E:34:01:04:B5`),
-so a Play install and the GitHub APK update each other. Keep signing bundles
+`11:F0:F9:73:9F:4C:F0:91:7B:76:C2:8C:B2:F5:BC:B2:15:96:2D:09:E2:A9:D0:37:E5:59:1E:1E:34:01:04:B5`);
+from version 0.1.3, a Play install and the GitHub APK update each other because
+the package is `es.diapo.android`. Keep signing bundles
 and APKs with it; `play-upload.py apk --version-code N` downloads the APK Google
 serves to check the certificate again. Without `android/key.properties`,
 release APKs deliberately use the debug key and print a Gradle warning for

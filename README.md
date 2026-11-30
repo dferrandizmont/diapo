@@ -18,30 +18,17 @@ Diapo is a film camera for your phone. You pick a film before you shoot, see it 
 ## Download
 
 <p>
-  <a href="https://play.google.com/apps/testing/es.diapo.app"><img src="https://img.shields.io/badge/Google_Play-Beta-414141?logo=googleplay&amp;style=for-the-badge" alt="Beta on Google Play"></a>
+  <img src="https://img.shields.io/badge/Google_Play-Coming_soon-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: coming soon">
   <a href="https://github.com/dferrandizmont/diapo/releases/latest"><img src="https://img.shields.io/badge/Available_on-GitHub-181717?logo=github&amp;style=for-the-badge" alt="Available on GitHub"></a>
   <img src="https://img.shields.io/badge/App_Store-Coming_soon-414141?logo=appstore&amp;style=for-the-badge" alt="App Store: coming soon">
 </p>
 
-Android only for now: in closed testing on Google Play, and as an APK on GitHub. The App Store is coming soon. Diapo is available in Spanish, Catalan and English.
-
-<details>
-<summary>Join the beta on Google Play</summary>
-
-Anyone can join the closed test on Google Play:
-
-1. Join the [diapo-testers](https://groups.google.com/g/diapo-testers) group with your Google account and press «Join group».
-2. Accept the test from your phone or computer: [play.google.com/apps/testing/es.diapo.app](https://play.google.com/apps/testing/es.diapo.app).
-3. Install Diapo from Google Play. It updates itself.
-
-Please stay in the test for 14 days and take a few photos now and then: Google needs 12 testers for 14 days before a public release. Feedback to diapo@mainshai.com.
-
-</details>
+Android only for now, as an APK on GitHub. Google Play and the App Store are coming soon. Diapo is available in Spanish, Catalan and English.
 
 <details>
 <summary>Install the APK from GitHub</summary>
 
-Or download the APK of the [latest release](https://github.com/dferrandizmont/diapo/releases/latest) and install it by hand (allow installs from unknown sources when Android asks). Its SHA-256 is published next to it. It is signed with the same key as the Google Play version, so either one updates the other without uninstalling and without losing your photos; Android only refuses to go back to an older version.
+Download the APK of the [latest release](https://github.com/dferrandizmont/diapo/releases/latest) and install it by hand (allow installs from unknown sources when Android asks). Its SHA-256 is published next to it. It is signed with the same key as the Google Play version, so either one updates the other without uninstalling and without losing your photos; Android only refuses to go back to an older version. If you used Diapo before 0.1.3, develop your rolls in the old app before uninstalling it.
 
 </details>
 
@@ -109,6 +96,13 @@ You should see `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST
 [Privacy policy](https://diapo.mainshai.com/privacy/) · [Website](https://diapo.mainshai.com/) · Support: **diapo@mainshai.com**.
 
 ## What's new
+
+**0.1.1** · 2026-11-16
+
+- "Buy me a coffee" in settings opens Ko-fi in the browser on Android; the app still has no internet permission.
+- In Catalan, rolls of film are now called "rodet".
+- With large system text, the film name shrinks to fit.
+- Swiping through the films dismisses the hint about the gesture, and it does not come back.
 
 See [CHANGELOG.md](CHANGELOG.md) or the [releases](https://github.com/dferrandizmont/diapo/releases).
 

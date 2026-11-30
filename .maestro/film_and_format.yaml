@@ -1,4 +1,4 @@
-appId: es.diapo.app
+appId: es.diapo.android
 ---
 - runFlow: common/start_camera.yaml
 # The first three recipe names; hints may be merged into Flutter labels.

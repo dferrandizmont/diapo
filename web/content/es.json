@@ -2,7 +2,7 @@
   "name": "Diapo",
   "title": "Diapo · Cámara de película con visor en directo",
   "description": "Diapo es una cámara de película gratis y sin anuncios: eliges una película, la ves en directo en el visor, cargas carretes que se revelan después o usas la cámara desechable de 27 fotos. Sin cuentas y sin internet.",
-  "intro": "Diapo es una cámara para Android. Eliges una película antes de disparar y la ves en el visor, en directo: lo que ves es lo que se guarda. Para quien quiere fotos con aire de carrete sin editarlas después.",
+  "intro": "Fotos con aire de carrete, directamente en tu Android. Elige una película y ve su efecto antes de disparar.",
   "key_facts": "Sin cuentas · Sin permiso de internet · Las fotos no salen del móvil · Código abierto",
   "features": [
     "La película se ve en el visor antes de disparar. Lo que ves es lo que se guarda, a resolución completa.",
@@ -22,7 +22,8 @@
   ],
   "privacy_summary": [
     "Diapo no tiene cuentas, anuncios ni analítica, y no pide permiso de internet: no puede enviar nada.",
-    "Las fotos de un carrete sin revelar se guardan cifradas en el móvil y solo llegan a tu galería cuando lo revelas."
+    "Las fotos de un carrete sin revelar se guardan cifradas en el móvil y solo llegan a tu galería cuando lo revelas.",
+    "Al guardarse en tu galería, las fotos pueden entrar en las copias de seguridad que tengas activadas."
   ],
   "faq": [
     {
@@ -31,7 +32,7 @@
     },
     {
       "question": "¿Dónde la descargo?",
-      "answer": "Todavía no se puede instalar: Diapo está en pruebas en Android, y la versión para iPhone llegará después. Esta página lo dirá en cuanto se pueda descargar."
+      "answer": "En Android puedes descargar el APK desde GitHub; Google Play llegará pronto. La versión para iPhone llegará más adelante."
     },
     {
       "question": "¿Qué pasa con un carrete sin revelar si cambio de móvil?",
@@ -42,11 +43,11 @@
       "answer": "Sí. Desde la galería de la app, «Revelar fotos del móvil» abre el selector del sistema. La foto original no se toca: se guarda una nueva."
     }
   ],
-  "licence_text": "Código GPL-3.0 · Nombre, icono y capturas reservados",
+  "licence_text": "Licencia GPL-3.0 · Nombre, icono y capturas reservados",
   "screenshot_alts": {
-    "01-viewfinder": "El visor de Diapo con una película aplicada en directo y el carrusel de películas debajo",
-    "02-films": "Las diez películas de Diapo, cada una con su nombre",
-    "03-roll": "Un carrete cargado: las fotos quedan ocultas hasta revelarlo",
+    "01-viewfinder": "El visor de Diapo con la película Verano 98 en directo, el disparador y el carrusel de películas",
+    "02-films": "El visor con la película B/N clásico y el carrusel con los nombres de las películas",
+    "03-roll": "Configuración de un carrete: película, número de fotos y espera para revelar.",
     "04-disposable": "La cámara desechable de cartón, con el contador de fotos que quedan",
     "05-gallery": "La galería de Diapo con las fotos reveladas"
   },
@@ -57,13 +58,23 @@
     "04-disposable": "27 fotos. Pasa la cámara de mano en mano.",
     "05-gallery": "Sin cuentas. Sin anuncios. Sin marca de agua."
   },
-  "privacy_date": "2026-11-16",
+  "screenshot_texts": {
+    "01-viewfinder": { "title": "Visor", "text": "El visor muestra en directo la película elegida antes de disparar y la foto se guarda a resolución completa." },
+    "02-films": { "title": "Películas", "text": "Desliza el carrusel para elegir entre diez películas gratuitas antes de disparar." },
+    "03-roll": { "title": "Carrete", "text": "Carga un carrete de 12, 24 o 36 fotos con una película y mantenlas ocultas hasta revelarlo, al momento o a la hora elegida." },
+    "04-disposable": { "title": "Desechable", "text": "Pasa el móvil de mano en mano para hacer 27 fotos con una película fija y descubrirlas al revelar." },
+    "05-gallery": { "title": "Galería", "text": "La galería de Diapo muestra tus carretes revelados y tus fotos sueltas agrupadas por día, sin cuentas ni conexión a internet." }
+  },
+  "privacy_date": "2026-11-20",
   "kicker": "Cámara de película · Android",
+  "og_text": "Tu cámara de película · Gratis y sin anuncios",
   "tagline": "Tu cámara de película, con visor en directo.",
   "pitch": "Gratis y sin anuncios.",
   "cta_download": "Cómo conseguirla",
   "cta_features": "Ver funciones",
   "nav_label": "Secciones",
+  "shots_label": "Capturas de Diapo",
+  "shots_hint": "Desliza",
   "nav_about": "Qué es",
   "theme_toggle": "Tema oscuro",
   "lcd_label": "Películas",
@@ -73,19 +84,7 @@
     { "value": "27", "label": "Fotos en la desechable" },
     { "value": "0", "label": "Anuncios" }
   ],
-  "download_note": "Android 8 o superior. Gratis, sin compras dentro de la app. En prueba cerrada en Google Play; el APK también está en GitHub.",
-  "testers_group_url": "https://groups.google.com/g/diapo-testers",
-  "tester": {
-    "title": "Prueba la app antes que nadie",
-    "lead": "Prueba cerrada de Google Play. De momento solo en Android; iPhone, próximamente.",
-    "steps": [
-      { "title": "Únete al grupo", "text": "Entra en el grupo de Google diapo-testers@googlegroups.com con la misma cuenta de Google que usas en el móvil." },
-      { "title": "Hazte tester", "text": "Abre la página de la prueba y pulsa «Convertirme en tester»." },
-      { "title": "Instala la app", "text": "Instala Diapo desde Google Play." }
-    ],
-    "links": ["Unirme al grupo", "Abrir la página de la prueba"],
-    "days": "Mantén la app instalada y sigue en la prueba al menos 14 días."
-  },
+  "download_note": "Android 8 o superior. Gratis, sin compras dentro de la app. Disponible como APK en GitHub; Google Play, muy pronto.",
   "disposable": {
     "kicker": "Modo desechable",
     "stamps": ["27 fotos", "Una sola película", "Ocultas hasta revelar"],
@@ -93,8 +92,9 @@
     "note": "pásala"
   },
   "privacy_kicker": "Privacidad",
+  "privacy_page_description": "Cómo guarda Diapo tus fotos, qué permisos utiliza y cómo borrar tus datos. Política de privacidad y contacto.",
   "privacy_lcd": "Sin red",
-  "privacy_title": "Tus fotos no salen del móvil",
+  "privacy_heading": "Tus fotos no salen del móvil",
   "privacy_code": "Código abierto (GPL-3.0): puedes comprobar que no tiene permiso de internet.",
   "privacy_code_link": "Ver el código en GitHub",
   "support_more": "¿Otra pregunta? Escribe a",

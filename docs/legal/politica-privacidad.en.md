@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 2026-11-16. Applies to Diapo for Android and iOS, all versions.*
+*Last updated: 2026-11-20 · Applies to Diapo for Android and iOS, all versions.*
 
 Diapo is a film camera: you pick a film, see it live in the viewfinder and shoot. It is free, works offline, and everything it does happens on your device. This policy explains, briefly, what data is processed, what is not, and what rights you have.
 
@@ -8,11 +8,11 @@ Diapo is a film camera: you pick a film, see it live in the viewfinder and shoot
 
 Data controller: Daniel Mont Ferrandiz. Contact: diapo@mainshai.com.
 
-In practice the controller never receives any data about you: the app does not talk to anyone, except to ask the store for its rating window (see "Store ratings"), and that request carries no data about you. We name the controller so you know whom to write to.
+In practice the controller never receives any data about you through the app: the app does not talk to anyone, except to ask the store for its rating window (see "Store ratings"), and that request carries no data about you. The controller only receives what you choose to send by email (see "If you write to us"). If you email us, Cloudflare forwards your message to Gmail and we keep a copy in Proton. Resend sends our reply with open and click tracking turned off and keeps a copy and its delivery log. We name the controller so you know whom to write to.
 
 ## What data is processed and what is not
 
-All processing happens on your device, inside the app, and it is your choice.
+All the processing the app does happens on your device, and it is your choice.
 
 | Data | What for | Where it stays |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ All processing happens on your device, inside the app, and it is your choice.
 What the app **does not do**:
 
 - It has no accounts or sign-up, and asks for no personal data.
-- It does not connect to the internet. Published versions do not declare Android's network permission (`INTERNET`), so they cannot connect to the internet. The app is open source (https://github.com/dferrandizmont/diapo), so anyone can check this in its Android manifest. iOS has no network permission an app can leave undeclared, so that system guarantee does not exist there; but the iOS version contains no code that connects to the internet either (the rating window is shown and handled by iOS), and anyone can check it in the same open code. There are no analytics, crash reports, trackers or advertising.
+- It does not connect to the internet. Published versions do not declare Android's network permission (`INTERNET`), so they cannot connect to the internet. The app is open source (https://github.com/dferrandizmont/diapo), so anyone can check this in its Android manifest. iOS has no network permission an app can leave undeclared, so that system guarantee does not exist there; but the iOS version contains no code that connects to the internet either (the rating window is shown and handled by iOS), and anyone can check it in the same open code. There are no analytics, crash reports, trackers or advertising in the app; what happens with our email replies is explained in "If you write to us".
 - It does not use the microphone. It uses your location only if you turn on "Save location", and never in the background.
 - It does not browse your gallery: it only sees the photos it saved itself and the ones you pick when importing.
 - It shares data with no one. If you tap Share, the photo is handed to the app you choose through the system share menu; from then on that app's policy applies. If you rate the app, the store receives your rating directly, not us.
@@ -65,19 +65,36 @@ If a photo cannot finish saving (for example, because the app was closed halfway
 
 The photos in your gallery follow whatever backups you have set up on the device (Google Photos, iCloud or others); that is your choice, not the app's. The app's private data (settings, the record of your photos, the rating counters, and undeveloped roll photos with their key) is excluded from cloud backups and from transfers to a new phone: the key exists only on this device, so on a new phone the app starts from scratch.
 
+## If you write to us
+
+If you write to diapo@mainshai.com, we use your email address, your name if you include it and what you tell us to answer you and deal with your question. If you exercise a data protection right, we process your request to meet our obligations under the GDPR (Art. 6(1)(c)). If we need to keep a conversation for a legal claim, we do so for as long as necessary for our legitimate interest in establishing, exercising or defending that claim (Art. 6(1)(f)). There is no need to send us photos or other personal data: to report a bug, it is enough to tell us what you did, what happened and which phone you have.
+
+These providers take part along the way:
+
+- **Cloudflare** (Cloudflare, Inc., United States) receives the message at our domain and forwards it at once to our Gmail mailbox. It does not keep the message, but it does keep a technical log of the forwarding (sender, recipient, subject, date and result). It keeps that log for the period set by its service. We have not been able to confirm that period or the options for deleting the log; if you ask us for erasure, we will also pass the request on to Cloudflare and tell you the result.
+- **Google** (Gmail; Google Ireland Limited) is the mailbox where we read your message, answer you and keep the conversation.
+- **Proton** (Proton AG, Switzerland) keeps a copy of the messages we receive, as a backup. We do not reply from there.
+- **Resend** (Plus Five Five, Inc., United States) sends our replies, so it processes their content. It sends them from its servers in Ireland, but stores the data in the United States: a copy of each reply (which may include your message, if it is quoted below) and a sending log (recipient, subject, date and whether it was delivered). Resend says it keeps each reply and its sending log for 30 days after sending, and it keeps backups for seven days. We have turned off open and click tracking: our replies carry no tracking image and their links are not changed. Resend uses its own sub-processors (for example, Amazon Web Services for sending), in the United States, listed at https://resend.com/legal/subprocessors.
+
+**Brevo, until 20 November 2026.** Until that date, this policy said that replies were sent through Brevo (Sendinblue SAS, trading as Brevo, France), which adds to emails an invisible image (a pixel) that records whether they are opened and replaces the links with links of its own that record whether they are followed. Before the switch to Resend, the owner used Brevo only to send test emails from diapo@mainshai.com, and no reply to anyone who wrote to us. Brevo keeps the log of those tests and deletes it automatically twelve months after each email is sent (deletion can take up to another day). We will ask Brevo to delete that history sooner and we will close the account.
+
+Cloudflare and Google may process this data in the United States. Cloudflare, Inc. and Google LLC are certified under the EU-US Data Privacy Framework (the European Commission's adequacy decision of 10 July 2023), and Cloudflare's data processing agreement also includes standard contractual clauses. Proton is in Switzerland, which has an adequacy decision from the European Commission. Resend processes the replies as a processor, under the data processing agreement (Art. 28 GDPR) that applies to all its accounts (https://resend.com/legal/dpa), and stores them with their log in the United States, even though the emails are sent from Ireland; that transfer relies on Resend's participation in the EU-US Data Privacy Framework and on the European Commission's standard contractual clauses (module 2) included in that agreement; you can also ask us for information at the contact email. Brevo, the intended sending service until 20 November 2026, is a French company and, according to its documentation, hosts the data in the European Union.
+
+We keep the conversation in Gmail and the copy in Proton for at most one year after the last message of the conversation, unless we need to keep them longer to deal with a complaint. We clean up every three months, and each time we delete whatever would reach one year before the next clean-up. Resend says it keeps each reply and its sending log for 30 days after sending, and it keeps backups for seven days. Where the right to erasure applies, we delete the messages from Gmail and Proton and ask Resend to delete any replies and sending logs it still holds (this can only be done by asking its support team). If we need to keep any data, we will explain what we keep and why.
+
 ## Legal basis
 
-The only processing happens on your device, by your own decision, when you use the app. Within the meaning of Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR), and of the Spanish Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (Organic Law on Personal Data Protection and Digital Rights, LOPDGDD), the controller does not collect, store or access any personal data of yours.
+The app's processing happens on your device, by your own decision, when you use it. Within the meaning of Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR), and of the Spanish Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (Organic Law on Personal Data Protection and Digital Rights, LOPDGDD), the controller does not collect, store or access any personal data of yours through the app. If you write to us, we process your address and your message to answer you, on the basis of your request and of our legitimate interest in dealing with it (Article 6(1)(f) GDPR). If you exercise a data protection right, we process your request to meet our obligations under the GDPR (Article 6(1)(c)); if we need to keep a conversation for a legal claim, we do so for as long as necessary for our legitimate interest in establishing, exercising or defending that claim (Article 6(1)(f)).
 
 ## Your rights
 
-You have the right to access your data, rectify it, erase it, restrict or object to its processing, and to data portability. Since the controller holds no data about you, it cannot act on such requests: everything is on your device and you control it directly (delete photos from the gallery, clear the app's data, uninstall, turn off "Save location" or withdraw the permission; a location already written into a photo stays there until you delete the photo). If you have any questions, write to diapo@mainshai.com. Rights over a published review are exercised with the store (Google or Apple).
+You have the right to access your data, rectify it, erase it, restrict or object to its processing, and to data portability. The controller does not hold the data the app processes, so it cannot act on such requests for that data: everything is on your device and you control it directly (delete photos from the gallery, clear the app's data, uninstall, turn off "Save location" or withdraw the permission; a location already written into a photo stays there until you delete the photo). For the emails you have sent us, you can exercise these rights by writing to diapo@mainshai.com, and we will answer within one month. Rights over a published review are exercised with the store (Google or Apple).
 
 If you believe your rights are not being respected, you can lodge a complaint with the Agencia Española de Protección de Datos (Spanish Data Protection Agency, AEPD), www.aepd.es, or with the supervisory authority of your country.
 
 ## Children
 
-The app is not directed at children, but we know that many families photograph their kids. So we say it plainly: the photos you take never leave your device; the app does not analyse them or send them anywhere. Once in your gallery, they depend on the permissions you give other apps and on your backups. We collect data from no one, children included. If you turn on "Save location", remember that the photo carries the place where it was taken when you share it.
+The app is not directed at children, but we know that many families photograph their kids. So we say it plainly: the photos you take never leave your device; the app does not analyse them or send them anywhere. Once in your gallery, they depend on the permissions you give other apps and on your backups. The app collects data from no one, children included. If you turn on "Save location", remember that the photo carries the place where it was taken when you share it.
 
 ## Changes
 

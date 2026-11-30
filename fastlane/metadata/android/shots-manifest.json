@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T18:16:43+01:00",
+  "generated": "2026-11-16T21:44:26+01:00",
   "shots_json": "../../../docs/store/shots.json",
   "images": [
     {
@@ -8,7 +8,7 @@
       "position": 1,
       "name": "01-viewfinder.png",
       "source": "01-viewfinder",
-      "sha256": "4c6dd0beb716e28676f0a08a764632303714dad8f253298adc7bb635bc855929",
+      "sha256": "f9c1058487d6f716279f8db8a41cbfc6554fde62b625f32aab36cff2e60ff275",
       "title": "Tria la pel·lícula. Mira el resultat en directe."
     },
     {
@@ -17,7 +17,7 @@
       "position": 2,
       "name": "02-films.png",
       "source": "02-films",
-      "sha256": "a4fbe6a8f42f783c3a05510a29e4e20def517ea4e5b34644ad87423ad2344c7a",
+      "sha256": "2883388c780a2400d956671843d58073b9c5112b41d729d228467182e4be1fb1",
       "title": "Deu pel·lícules. Totes gratis."
     },
     {
@@ -53,7 +53,7 @@
       "position": 1,
       "name": "01-viewfinder.png",
       "source": "01-viewfinder",
-      "sha256": "37ecc4da46eb7ddab888d46a3393de74bc59545f91262610d97ac441171ffb28",
+      "sha256": "4c885bea4f8bfe832ddb1b496eeae96490b781bf257282f52566d13e93bd9d97",
       "title": "Pick your film. See the result live."
     },
     {
@@ -62,7 +62,7 @@
       "position": 2,
       "name": "02-films.png",
       "source": "02-films",
-      "sha256": "5415bdeb07cba4529fb4f141ba53fe2764e99752096d2a47394dd3dfe3f80294",
+      "sha256": "9c34e968b29215b9ba01e34a2e3eccfff357eb7526ba119da80fa0c7849a2505",
       "title": "Ten films. All free."
     },
     {
@@ -71,8 +71,8 @@
       "position": 3,
       "name": "03-roll.png",
       "source": "03-roll",
-      "sha256": "4cd96c52b1e238d2a0b9aae373b8a11934d6b66c4ffe3ad22e37fdacafa7f571",
-      "title": "Shoot without looking. Find your roll when it develops."
+      "sha256": "7d6e67e6c9913694b0cec4e41b9eb279b0c87a67889cbdb381c91f70128c1a3e",
+      "title": "Shoot now. See them when you develop."
     },
     {
       "locale": "en-US",
@@ -98,7 +98,7 @@
       "position": 1,
       "name": "01-viewfinder.png",
       "source": "01-viewfinder",
-      "sha256": "0f3a8126982fbb1473c90208195b4f60ceaffd2a186a05efa4a073d31002a467",
+      "sha256": "8ebdc0ec3cc70ae9eb5b217953754b8981bd5d284f0506e991ef46ebf620d925",
       "title": "Elige la película. Mira el resultado en directo."
     },
     {
@@ -107,7 +107,7 @@
       "position": 2,
       "name": "02-films.png",
       "source": "02-films",
-      "sha256": "613b36e3ee8d72827f2e919f9cdee671a60f817b90e0b6809c61420888053ed6",
+      "sha256": "19eb4657126ee32ea579d348d0ef6c28c06be5d1c79c5484833a9d4896ac9faa",
       "title": "Diez películas. Todas gratis."
     },
     {

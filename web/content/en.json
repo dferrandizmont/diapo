@@ -2,7 +2,7 @@
   "name": "Diapo",
   "title": "Diapo · Film camera with a live viewfinder",
   "description": "Diapo is a free film camera with no ads: pick a film, see it live in the viewfinder, load rolls that develop later or use the 27-shot disposable camera. No accounts and no internet.",
-  "intro": "Diapo is a camera for Android. You pick a film before you shoot and see it live in the viewfinder: what you see is what gets saved. For anyone who wants photos that look like film without editing them afterwards.",
+  "intro": "Film-style photos, straight from your Android phone. Pick a film and preview its look before you shoot.",
   "key_facts": "No accounts · No internet permission · Photos never leave the phone · Open source",
   "features": [
     "The film shows in the viewfinder before you shoot. What you see is what gets saved, at full resolution.",
@@ -22,7 +22,8 @@
   ],
   "privacy_summary": [
     "Diapo has no accounts, ads or analytics, and it does not ask for the internet permission: it cannot send anything.",
-    "The photos of an undeveloped roll are stored encrypted on the phone and only reach your gallery when the roll develops."
+    "The photos of an undeveloped roll are stored encrypted on the phone and only reach your gallery when the roll develops.",
+    "Once saved to your gallery, photos may be included in any backups you have enabled."
   ],
   "faq": [
     {
@@ -31,7 +32,7 @@
     },
     {
       "question": "Where can I download it?",
-      "answer": "It cannot be installed yet: Diapo is being tested on Android, and the iPhone version will come later. This page will say so as soon as it can be downloaded."
+      "answer": "On Android, get the APK from GitHub; Google Play is coming soon. The iPhone version will come later."
     },
     {
       "question": "What happens to an undeveloped roll if I change phones?",
@@ -42,28 +43,38 @@
       "answer": "Yes. From the gallery of the app, \"Develop photos from your phone\" opens the system picker. The original photo is left untouched: a new one is saved."
     }
   ],
-  "licence_text": "Code GPL-3.0 · Name, icon and screenshots reserved",
+  "licence_text": "Licence GPL-3.0 · Name, icon and screenshots reserved",
   "screenshot_alts": {
-    "01-viewfinder": "The Diapo viewfinder with a film applied live and the film carousel underneath",
-    "02-films": "The ten films of Diapo, each with its name",
-    "03-roll": "A loaded roll: the photos stay hidden until it develops",
+    "01-viewfinder": "The Diapo viewfinder with the Summer 98 film live, the shutter and the film carousel",
+    "02-films": "The viewfinder with the Classic B&W film and the film carousel showing the film names",
+    "03-roll": "Roll setup: film, number of shots and developing delay.",
     "04-disposable": "The cardboard disposable camera, with the counter of shots left",
     "05-gallery": "The Diapo gallery with developed photos"
   },
   "screenshot_captions": {
     "01-viewfinder": "Pick your film. See the result live.",
     "02-films": "Ten films. All free.",
-    "03-roll": "Shoot without looking. Find your roll when it develops.",
+    "03-roll": "Shoot now. See your photos when you develop the roll.",
     "04-disposable": "27 shots. Pass the camera around.",
     "05-gallery": "No accounts. No ads. No watermark."
   },
-  "privacy_date": "2026-11-16",
+  "screenshot_texts": {
+    "01-viewfinder": { "title": "Viewfinder", "text": "The viewfinder previews your chosen film live before you shoot, and the photo is saved at full resolution." },
+    "02-films": { "title": "Films", "text": "Swipe through the carousel to choose from ten free films before you shoot." },
+    "03-roll": { "title": "Roll", "text": "Load a roll of 12, 24 or 36 shots with one film and keep the photos hidden until you develop it, right away or at the time you choose." },
+    "04-disposable": { "title": "Disposable", "text": "Pass the phone around to take 27 shots with a fixed film and discover the photos when the roll develops." },
+    "05-gallery": { "title": "Gallery", "text": "Diapo's gallery shows your developed rolls and your loose photos grouped by day, with no accounts and no internet connection." }
+  },
+  "privacy_date": "2026-11-20",
   "kicker": "Film camera · Android",
+  "og_text": "Your film camera · Free. No ads.",
   "tagline": "Your film camera, with a live viewfinder.",
   "pitch": "Free and with no ads.",
   "cta_download": "How to get it",
   "cta_features": "See the features",
   "nav_label": "Sections",
+  "shots_label": "Diapo screenshots",
+  "shots_hint": "Swipe",
   "nav_about": "What it is",
   "theme_toggle": "Dark theme",
   "lcd_label": "Films",
@@ -73,19 +84,7 @@
     { "value": "27", "label": "Shots in the disposable" },
     { "value": "0", "label": "Ads" }
   ],
-  "download_note": "Android 8 or later. Free, with no in-app purchases. In closed testing on Google Play; the APK is also on GitHub.",
-  "testers_group_url": "https://groups.google.com/g/diapo-testers",
-  "tester": {
-    "title": "Try the app before anyone else",
-    "lead": "Google Play closed test. Android only for now; iPhone is coming soon.",
-    "steps": [
-      { "title": "Join the group", "text": "Join the Google group diapo-testers@googlegroups.com with the same Google account you use on your phone." },
-      { "title": "Become a tester", "text": "Open the test page and tap “Become a tester”." },
-      { "title": "Install the app", "text": "Install Diapo from Google Play." }
-    ],
-    "links": ["Join the group", "Open the test page"],
-    "days": "Keep the app installed and stay in the test for at least 14 days."
-  },
+  "download_note": "Android 8 or later. Free, with no in-app purchases. Available as an APK on GitHub; Google Play coming soon.",
   "disposable": {
     "kicker": "Disposable mode",
     "stamps": ["27 shots", "One film", "Hidden until developed"],
@@ -93,8 +92,9 @@
     "note": "pass it on"
   },
   "privacy_kicker": "Privacy",
+  "privacy_page_description": "How Diapo stores your photos, which permissions it uses and how to delete your data. Privacy policy and contact details.",
   "privacy_lcd": "No network",
-  "privacy_title": "Your photos never leave the phone",
+  "privacy_heading": "Your photos never leave the phone",
   "privacy_code": "Open source (GPL-3.0): you can check that it has no internet permission.",
   "privacy_code_link": "See the code on GitHub",
   "support_more": "Another question? Write to",

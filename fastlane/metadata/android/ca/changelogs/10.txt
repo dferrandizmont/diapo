@@ -1,0 +1,1 @@
+Diapo estrena fitxa a Google Play. S'instal·la a part de l'app anterior: les fotos de la galeria es queden, però els rodets sense revelar no es passen, així que revela'ls abans. La política de privadesa explica millor què passa amb els correus que envies a suport.
