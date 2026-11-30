@@ -18,17 +18,24 @@ Diapo is a film camera for your phone. You pick a film before you shoot, see it 
 ## Download
 
 <p>
-  <img src="https://img.shields.io/badge/Google_Play-Coming_soon-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: coming soon">
+  <a href="https://play.google.com/store/apps/details?id=es.diapo.android"><img src="https://img.shields.io/badge/Google_Play-Open_beta-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: open beta"></a>
   <a href="https://github.com/dferrandizmont/diapo/releases/latest"><img src="https://img.shields.io/badge/Available_on-GitHub-181717?logo=github&amp;style=for-the-badge" alt="Available on GitHub"></a>
   <img src="https://img.shields.io/badge/App_Store-Coming_soon-414141?logo=appstore&amp;style=for-the-badge" alt="App Store: coming soon">
 </p>
 
-Android only for now, as an APK on GitHub. Google Play and the App Store are coming soon. Diapo is available in Spanish, Catalan and English.
+Android only for now: an open beta on Google Play and an APK on GitHub. The App Store is coming soon. Diapo is available in Spanish, Catalan and English.
+
+<details>
+<summary>Get it on Google Play</summary>
+
+Install Diapo from [Google Play](https://play.google.com/store/apps/details?id=es.diapo.android). It is an open beta: anyone can install it, with no sign-up.
+
+</details>
 
 <details>
 <summary>Install the APK from GitHub</summary>
 
-Download the APK of the [latest release](https://github.com/dferrandizmont/diapo/releases/latest) and install it by hand (allow installs from unknown sources when Android asks). Its SHA-256 is published next to it. It is signed with the same key as the Google Play version, so either one updates the other without uninstalling and without losing your photos; Android only refuses to go back to an older version. If you used Diapo before 0.1.3, develop your rolls in the old app before uninstalling it.
+Or download the APK of the [latest release](https://github.com/dferrandizmont/diapo/releases/latest) and install it by hand (allow installs from unknown sources when Android asks). Its SHA-256 is published next to it. It is signed with the same key as the Google Play version, so either one updates the other without uninstalling and without losing your photos; Android only refuses to go back to an older version. If you used Diapo before 0.1.3, develop your rolls in the old app before uninstalling it.
 
 </details>
 

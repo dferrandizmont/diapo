@@ -19,9 +19,9 @@ screenshots = [
 privacy_omit_title = true
 privacy_omit_date = true
 privacy = { es = "docs/legal/politica-privacidad.md", ca = "docs/legal/politica-privacidad.ca.md", en = "docs/legal/politica-privacidad.en.md" }
-# The signed APK on GitHub; Google Play shows "soon" until the public beta (Daniel, 2026-11-30). iPhone is not out yet.
+# Google Play open beta (Daniel, 2026-11-30) and the signed APK on GitHub, same key. iPhone is not out yet.
 downloads = [
-  { kind = "play", state = "soon" },
+  { kind = "play", state = "beta", url = "https://play.google.com/store/apps/details?id=es.diapo.android" },
   { kind = "apk", state = "available", url = "https://github.com/dferrandizmont/diapo/releases/latest" },
   { kind = "app_store", state = "soon" },
 ]

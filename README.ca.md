@@ -18,17 +18,24 @@ Diapo és una càmera de pel·lícula per al mòbil. Tries la pel·lícula abans
 ## Baixades
 
 <p>
-  <img src="https://img.shields.io/badge/Google_Play-Aviat-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: aviat">
+  <a href="https://play.google.com/store/apps/details?id=es.diapo.android"><img src="https://img.shields.io/badge/Google_Play-Beta_oberta-414141?logo=googleplay&amp;style=for-the-badge" alt="Google Play: beta oberta"></a>
   <a href="https://github.com/dferrandizmont/diapo/releases/latest"><img src="https://img.shields.io/badge/Disponible_a-GitHub-181717?logo=github&amp;style=for-the-badge" alt="Disponible a GitHub"></a>
   <img src="https://img.shields.io/badge/App_Store-Aviat-414141?logo=appstore&amp;style=for-the-badge" alt="App Store: aviat">
 </p>
 
-Per ara només Android, com a APK a GitHub. Google Play i l'App Store arribaran aviat. Diapo està disponible en castellà, català i anglès.
+Per ara només Android: en beta oberta a Google Play i com a APK a GitHub. L'App Store arribarà aviat. Diapo està disponible en castellà, català i anglès.
+
+<details>
+<summary>Baixa-la a Google Play</summary>
+
+Instal·la Diapo des de [Google Play](https://play.google.com/store/apps/details?id=es.diapo.android). És una beta oberta: qualsevol la pot instal·lar, sense apuntar-s'hi.
+
+</details>
 
 <details>
 <summary>Instal·la l’APK des de GitHub</summary>
 
-Baixa l'APK de l'[última versió](https://github.com/dferrandizmont/diapo/releases/latest) i instal·la'l a mà (cal permetre «instal·lar aplicacions d'origen desconegut» quan Android ho demani). El seu SHA-256 es publica al costat. Està signat amb la mateixa clau que la versió de Google Play, així que l'una actualitza l'altra sense desinstal·lar i sense perdre les teves fotos; Android només no deixa tornar a una versió més antiga. Si feies servir Diapo abans de la versió 0.1.3, revela els teus rodets a l'aplicació antiga abans de desinstal·lar-la.
+També pots baixar l'APK de l'[última versió](https://github.com/dferrandizmont/diapo/releases/latest) i instal·la'l a mà (cal permetre «instal·lar aplicacions d'origen desconegut» quan Android ho demani). El seu SHA-256 es publica al costat. Està signat amb la mateixa clau que la versió de Google Play, així que l'una actualitza l'altra sense desinstal·lar i sense perdre les teves fotos; Android només no deixa tornar a una versió més antiga. Si feies servir Diapo abans de la versió 0.1.3, revela els teus rodets a l'aplicació antiga abans de desinstal·lar-la.
 
 </details>
 

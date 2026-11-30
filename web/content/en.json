@@ -32,7 +32,7 @@
     },
     {
       "question": "Where can I download it?",
-      "answer": "On Android, get the APK from GitHub; Google Play is coming soon. The iPhone version will come later."
+      "answer": "On Android, get Diapo from Google Play as an open beta, or the APK from GitHub. The iPhone version will come later."
     },
     {
       "question": "What happens to an undeveloped roll if I change phones?",
@@ -84,7 +84,7 @@
     { "value": "27", "label": "Shots in the disposable" },
     { "value": "0", "label": "Ads" }
   ],
-  "download_note": "Android 8 or later. Free, with no in-app purchases. Available as an APK on GitHub; Google Play coming soon.",
+  "download_note": "Android 8 or later. Free, with no in-app purchases. Open beta on Google Play and APK on GitHub.",
   "disposable": {
     "kicker": "Disposable mode",
     "stamps": ["27 shots", "One film", "Hidden until developed"],

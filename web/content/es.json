@@ -32,7 +32,7 @@
     },
     {
       "question": "¿Dónde la descargo?",
-      "answer": "En Android puedes descargar el APK desde GitHub; Google Play llegará pronto. La versión para iPhone llegará más adelante."
+      "answer": "En Android puedes descargar Diapo desde Google Play, en beta abierta, o el APK desde GitHub. La versión para iPhone llegará más adelante."
     },
     {
       "question": "¿Qué pasa con un carrete sin revelar si cambio de móvil?",
@@ -84,7 +84,7 @@
     { "value": "27", "label": "Fotos en la desechable" },
     { "value": "0", "label": "Anuncios" }
   ],
-  "download_note": "Android 8 o superior. Gratis, sin compras dentro de la app. Disponible como APK en GitHub; Google Play, muy pronto.",
+  "download_note": "Android 8 o superior. Gratis, sin compras dentro de la app. Beta abierta en Google Play y APK en GitHub.",
   "disposable": {
     "kicker": "Modo desechable",
     "stamps": ["27 fotos", "Una sola película", "Ocultas hasta revelar"],

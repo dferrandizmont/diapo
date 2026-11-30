@@ -32,7 +32,7 @@
     },
     {
       "question": "On la descarrego?",
-      "answer": "A Android pots descarregar l'APK de GitHub; Google Play arribarà aviat. La versió per a iPhone arribarà més endavant."
+      "answer": "A Android pots descarregar Diapo des de Google Play, en beta oberta, o l'APK de GitHub. La versió per a iPhone arribarà més endavant."
     },
     {
       "question": "Què passa amb un rodet sense revelar si canvio de mòbil?",
@@ -84,7 +84,7 @@
     { "value": "27", "label": "Fotos a la d'un sol ús" },
     { "value": "0", "label": "Anuncis" }
   ],
-  "download_note": "Android 8 o superior. Gratis, sense compres dins de l'app. Disponible com a APK a GitHub; Google Play, aviat.",
+  "download_note": "Android 8 o superior. Gratis, sense compres dins de l'app. Beta oberta a Google Play i APK a GitHub.",
   "disposable": {
     "kicker": "Mode d'un sol ús",
     "stamps": ["27 fotos", "Una sola pel·lícula", "Amagades fins a revelar"],
