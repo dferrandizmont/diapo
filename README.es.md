@@ -9,7 +9,7 @@
 [![Código: GPL-3.0](https://img.shields.io/badge/C%C3%B3digo-GPL--3.0--only-C93A20)](LICENSE)
 [![Versión](https://img.shields.io/github/v/release/dferrandizmont/diapo?include_prereleases&label=versi%C3%B3n&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
 [![Descargas](https://img.shields.io/github/downloads/dferrandizmont/diapo/total?label=descargas&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Inv%C3%ADtame_a_un_caf%C3%A9-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/danielmfdev)
+[![Buy Me a Coffee](https://img.shields.io/badge/Inv%C3%ADtame_a_un_caf%C3%A9-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/danielmf.dev)
 
 Diapo es una cámara de película para tu móvil. Eliges la película antes de disparar, la ves en directo en el visor mientras encuadras y haces la foto. Es una cámara, no una app de filtros para retocar después. También puedes cargar un carrete y esperar a que se revele.
 
@@ -106,7 +106,7 @@ Verás `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFIC
 
 **0.1.1** · 2026-11-16
 
-- «Invítame a un café» en ajustes abre Ko-fi en el navegador en Android; la app sigue sin permiso de internet.
+- «Invítame a un café» en ajustes abre Buy Me a Coffee en el navegador en Android; la app sigue sin permiso de internet.
 - En catalán, los carretes ahora se llaman «rodet».
 - Con el texto del sistema ampliado, el nombre de la película se reduce para caber.
 - Deslizar las películas oculta la pista que explica el gesto y ya no vuelve a aparecer.

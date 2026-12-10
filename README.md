@@ -9,7 +9,7 @@
 [![Code: GPL-3.0](https://img.shields.io/badge/Code-GPL--3.0--only-C93A20)](LICENSE)
 [![Version](https://img.shields.io/github/v/release/dferrandizmont/diapo?include_prereleases&label=version&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
 [![Downloads](https://img.shields.io/github/downloads/dferrandizmont/diapo/total?label=downloads&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy_me_a_coffee-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/danielmfdev)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/danielmf.dev)
 
 Diapo is a film camera for your phone. You pick a film before you shoot, see it live in the viewfinder while you frame, and take the photo. It is a camera, not a filter app for editing afterwards. You can also load a roll and wait for it to develop.
 
@@ -106,7 +106,7 @@ You should see `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST
 
 **0.1.1** · 2026-11-16
 
-- "Buy me a coffee" in settings opens Ko-fi in the browser on Android; the app still has no internet permission.
+- "Buy me a coffee" in settings opens Buy Me a Coffee in the browser on Android; the app still has no internet permission.
 - In Catalan, rolls of film are now called "rodet".
 - With large system text, the film name shrinks to fit.
 - Swiping through the films dismisses the hint about the gesture, and it does not come back.

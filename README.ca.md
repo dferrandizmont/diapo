@@ -9,7 +9,7 @@
 [![Codi: GPL-3.0](https://img.shields.io/badge/Codi-GPL--3.0--only-C93A20)](LICENSE)
 [![Versió](https://img.shields.io/github/v/release/dferrandizmont/diapo?include_prereleases&label=versi%C3%B3&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
 [![Baixades](https://img.shields.io/github/downloads/dferrandizmont/diapo/total?label=baixades&color=C93A20)](https://github.com/dferrandizmont/diapo/releases)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Convida%27m_a_un_caf%C3%A8-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/danielmfdev)
+[![Buy Me a Coffee](https://img.shields.io/badge/Convida%27m_a_un_caf%C3%A8-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/danielmf.dev)
 
 Diapo és una càmera de pel·lícula per al mòbil. Tries la pel·lícula abans de disparar, la veus en directe al visor mentre enquadres i fas la foto. És una càmera, no una app de filtres per retocar després. També pots carregar un rodet i esperar que es reveli.
 
@@ -106,7 +106,7 @@ Veuràs `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFI
 
 **0.1.1** · 2026-11-16
 
-- «Convida'm a un cafè» als ajustos obre Ko-fi al navegador a Android; l'app continua sense permís d'internet.
+- «Convida'm a un cafè» als ajustos obre Buy Me a Coffee al navegador a Android; l'app continua sense permís d'internet.
 - Ara es fa servir «rodet» a tots els textos en català.
 - Amb el text del sistema ampliat, el nom de la pel·lícula es redueix per cabre-hi.
 - Lliscar per les pel·lícules amaga la pista que explica el gest i ja no torna a aparèixer.
