@@ -104,12 +104,14 @@ You should see `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST
 
 ## What's new
 
-**0.1.1** · 2026-11-16
+**0.1.3** · 2026-11-30
 
-- "Buy me a coffee" in settings opens Buy Me a Coffee in the browser on Android; the app still has no internet permission.
-- In Catalan, rolls of film are now called "rodet".
-- With large system text, the film name shrinks to fit.
-- Swiping through the films dismisses the hint about the gesture, and it does not come back.
+- Diapo is now a new Android app and installs separately from the old one. Your gallery photos stay, but undeveloped rolls do not move over, so develop them first.
+- The privacy policy explains what happens to the emails you send to support.
+
+**0.1.2** · 2026-11-17
+
+- On small phones or with large system text, the disposable camera no longer cuts off its message and keys when the camera permission is missing or the camera is unavailable.
 
 See [CHANGELOG.md](CHANGELOG.md) or the [releases](https://github.com/dferrandizmont/diapo/releases).
 

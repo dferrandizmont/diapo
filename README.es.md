@@ -104,12 +104,14 @@ Verás `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFIC
 
 ## Novedades
 
-**0.1.1** · 2026-11-16
+**0.1.3** · 2026-11-30
 
-- «Invítame a un café» en ajustes abre Buy Me a Coffee en el navegador en Android; la app sigue sin permiso de internet.
-- En catalán, los carretes ahora se llaman «rodet».
-- Con el texto del sistema ampliado, el nombre de la película se reduce para caber.
-- Deslizar las películas oculta la pista que explica el gesto y ya no vuelve a aparecer.
+- Diapo es ahora una app nueva en Android y se instala aparte de la anterior. Las fotos de la galería se quedan, pero los carretes sin revelar no se pasan, así que revélalos antes.
+- La política de privacidad explica qué pasa con los correos que envías a soporte.
+
+**0.1.2** · 2026-11-17
+
+- En móviles pequeños o con el texto del sistema ampliado, la cámara desechable ya no corta su mensaje ni sus botones cuando falta el permiso de cámara o la cámara no está disponible.
 
 Mira [CHANGELOG.md](CHANGELOG.md) o las [versiones](https://github.com/dferrandizmont/diapo/releases).
 

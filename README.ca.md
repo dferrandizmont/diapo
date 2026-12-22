@@ -104,12 +104,14 @@ Veuràs `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFI
 
 ## Novetats
 
-**0.1.1** · 2026-11-16
+**0.1.3** · 2026-11-30
 
-- «Convida'm a un cafè» als ajustos obre Buy Me a Coffee al navegador a Android; l'app continua sense permís d'internet.
-- Ara es fa servir «rodet» a tots els textos en català.
-- Amb el text del sistema ampliat, el nom de la pel·lícula es redueix per cabre-hi.
-- Lliscar per les pel·lícules amaga la pista que explica el gest i ja no torna a aparèixer.
+- Diapo és ara una app nova a Android i s'instal·la a part de l'anterior. Les fotos de la galeria es queden, però els rodets sense revelar no es passen, així que revela'ls abans.
+- La política de privadesa explica què passa amb els correus que envies a suport.
+
+**0.1.2** · 2026-11-17
+
+- En mòbils petits o amb el text del sistema ampliat, la càmera d'un sol ús ja no talla el missatge ni els botons quan falta el permís de càmera o la càmera no està disponible.
 
 Mira [CHANGELOG.md](CHANGELOG.md) o les [versions](https://github.com/dferrandizmont/diapo/releases).
 
