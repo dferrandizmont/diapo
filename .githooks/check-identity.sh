@@ -1,26 +1,26 @@
 #!/bin/sh
-# Keeps the owner's personal e-mail out of this public repository.
-#
-# Public commits are made as "Daniel Mont Ferrandiz <dev@mainshai.com>". This
-# script refuses the personal address in authors, committers, commit messages
-# and file contents. Used by the hooks in .githooks/ and by the GitHub Actions
-# workflow .github/workflows/identity.yml.
+# Only allowed identities may sign the commits and annotated tags of this
+# public repository. Anything not listed below fails, and so does any git error.
+# Used by the hooks in .githooks/ and by .github/workflows/identity.yml.
 #
 #   check-identity.sh staged          pre-commit: identity + staged files
 #   check-identity.sh msg <file>      commit-msg: the message being written
-#   check-identity.sh range <revs>    pre-push: commits in <revs> (rev-list args)
-#   check-identity.sh ci <revs>       CI: same as range, without the allowlist
+#   check-identity.sh range <revs>    commits in <revs> (rev-list arguments)
+#   check-identity.sh tag <object>    one annotated tag
+#   check-identity.sh tags            every tag in the repository
 #
-# The address is assembled here so this file never contains it whole.
+# It can also look for one private address inside files and messages. That
+# address is never written here: it is read from the local, unversioned
+# setting "git config identity.personalEmail".
 
-set -eu
+set -u
+export GIT_NO_REPLACE_OBJECTS=1
 
-personal_user=dferrandizmont
-personal_domain=gmail.com
-personal="$personal_user@$personal_domain"
 public_email=dev@mainshai.com
-# Commits edited on github.com are committed by GitHub itself.
-github_committer=noreply@github.com
+authors="$public_email"
+# Commits edited or merged on github.com are committed by GitHub itself.
+committers="$public_email noreply@github.com"
+taggers="$public_email"
 
 fail=0
 
@@ -33,9 +33,23 @@ flag() {
 
 lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
-# Shell pattern matching, not grep: Git for Windows' grep can abort when it
-# runs many times in a loop, and an aborted grep must not read as "clean".
+personal=$(git config --get identity.personalEmail)
+rc=$?
+if [ "$rc" -gt 1 ]; then
+  say "identity check: could not read identity.personalEmail"
+  exit 1
+fi
+personal=$(lower "$personal")
+# Without the address there is nothing to search for, so the check refuses to
+# run. Only CI, where the address is not available, sets IDENTITY_ONLY=1.
+if [ -z "$personal" ] && [ "${IDENTITY_ONLY:-0}" != 1 ]; then
+  say "identity check: set the private address first (it stays on this computer):"
+  say "  git config identity.personalEmail <private address>"
+  exit 1
+fi
+
 contains_personal() {
+  [ -n "$personal" ] || return 1
   case "$(lower "$1")" in
     *"$personal"*) return 0 ;;
   esac
@@ -43,100 +57,122 @@ contains_personal() {
 }
 
 check_ident() {
-  # $1 = what (author/committer), $2 = e-mail, $3 = allowed list (space separated) or empty
-  what=$1
+  # $1 = what, $2 = e-mail, $3 = allowed list (space separated)
   email=$(lower "$2")
-  allowed=$3
-  if contains_personal "$email"; then
-    flag "$what e-mail is the personal address; use $public_email"
-    return
-  fi
-  [ -z "$allowed" ] && return
-  for a in $allowed; do
+  for a in $3; do
     [ "$email" = "$a" ] && return
   done
-  flag "$what e-mail <$email> is not allowed; public commits use $public_email"
+  # The address is not printed: CI logs are public.
+  flag "the e-mail of the $1 is not allowed; use $public_email"
 }
 
 ident_email() {
   # "Name <email> 123 +0100" -> email
-  printf '%s' "$1" | sed -n 's/.*<\(.*\)>.*/\1/p'
+  printf '%s\n' "$1" | sed -n 's/^.*<\([^<>]*\)>.*$/\1/p'
+}
+
+search_files() {
+  # $1 = description, rest = git grep arguments before the paths
+  [ -n "$personal" ] || return 0
+  what=$1
+  shift
+  hits=$(git grep -a -i -l -F -e "$personal" "$@" -- . 2>/dev/null)
+  grep_rc=$?
+  # git grep exits 1 when nothing matches and 2 or more on errors.
+  if [ "$grep_rc" -gt 1 ]; then
+    flag "could not search $what"
+  elif [ -n "$hits" ]; then
+    flag "$what contain the private address:"
+    printf '%s\n' "$hits" | sed 's/^/  /' >&2
+  fi
 }
 
 check_commit() {
-  # $1 = sha, $2 = 1 to apply the allowlist
   sha=$1
-  short=$(git rev-parse --short "$sha")
-  ae=$(git log -1 --format=%ae "$sha")
-  ce=$(git log -1 --format=%ce "$sha")
-  if [ "$2" = 1 ]; then
-    check_ident "author of $short" "$ae" "$public_email"
-    check_ident "committer of $short" "$ce" "$public_email $github_committer"
-  else
-    check_ident "author of $short" "$ae" ""
-    check_ident "committer of $short" "$ce" ""
+  if ! ae=$(git log -1 --format=%ae "$sha") || ! ce=$(git log -1 --format=%ce "$sha") ||
+    ! body=$(git log -1 --format='%an%n%cn%n%B' "$sha"); then
+    flag "could not read commit $sha"
+    return
   fi
-  if contains_personal "$(git log -1 --format=%B "$sha")"; then
-    flag "message of $short contains the personal address"
+  check_ident "author of $sha" "$ae" "$authors"
+  check_ident "committer of $sha" "$ce" "$committers"
+  if contains_personal "$body"; then
+    flag "the message or names of $sha contain the private address"
   fi
-  # git grep exits 1 when nothing matches and 2+ on errors: an error fails the check.
-  set +e
-  hits=$(git grep -a -i -l -F -e "$personal" "$sha" -- . ':!.githooks/check-identity.sh' 2>/dev/null)
-  rc=$?
-  set -e
-  if [ "$rc" -gt 1 ]; then
-    flag "could not search the files of $short"
-  elif [ -n "$hits" ]; then
-    flag "files in $short contain the personal address:"
-    printf '%s\n' "$hits" | sed "s|^$sha:|  |" >&2
-  fi
+  search_files "files in $sha" "$sha"
 }
 
 check_range() {
-  # $1 = 1 to apply the allowlist, rest = rev-list arguments
-  strict=$1
-  shift
-  for sha in $(git rev-list "$@"); do
-    check_commit "$sha" "$strict"
+  if ! shas=$(git rev-list "$@"); then
+    flag "git rev-list failed: $*"
+    return
+  fi
+  for one in $shas; do
+    check_commit "$one"
+  done
+}
+
+check_tag() {
+  # Follows tags that point to other tags.
+  object=$1
+  while :; do
+    if ! type=$(git cat-file -t "$object"); then
+      flag "could not read the object $object"
+      return
+    fi
+    [ "$type" = tag ] || return 0
+    if ! raw=$(git cat-file tag "$object"); then
+      flag "could not read the tag $object"
+      return
+    fi
+    tagger=$(printf '%s\n' "$raw" | sed -n '/^$/q; s/^tagger //p')
+    check_ident "tagger of $object" "$(ident_email "$tagger")" "$taggers"
+    if contains_personal "$raw"; then
+      flag "the tag $object contains the private address"
+    fi
+    object=$(printf '%s\n' "$raw" | sed -n '/^$/q; s/^object //p')
+  done
+}
+
+check_tags() {
+  if ! tags=$(git for-each-ref --format='%(objectname)' refs/tags); then
+    flag "could not list the tags"
+    return
+  fi
+  for one in $tags; do
+    check_tag "$one"
   done
 }
 
 mode=${1:-}
-case "$mode" in
-  staged)
-    check_ident "author" "$(ident_email "$(git var GIT_AUTHOR_IDENT)")" "$public_email"
-    check_ident "committer" "$(ident_email "$(git var GIT_COMMITTER_IDENT)")" "$public_email $github_committer"
-    set +e
-    hits=$(git grep --cached -a -i -l -F -e "$personal" -- . ':!.githooks/check-identity.sh' 2>/dev/null)
-    rc=$?
-    set -e
-    if [ "$rc" -gt 1 ]; then
-      flag "could not search the staged files"
-    elif [ -n "$hits" ]; then
-      flag "staged files contain the personal address:"
-      printf '  %s\n' $hits >&2
+[ "$#" -gt 0 ] && shift
+case "$mode:$#" in
+  staged:0)
+    if ! author=$(git var GIT_AUTHOR_IDENT) || ! committer=$(git var GIT_COMMITTER_IDENT); then
+      flag "could not read the identity"
+    else
+      check_ident "author" "$(ident_email "$author")" "$authors"
+      check_ident "committer" "$(ident_email "$committer")" "$committers"
+    fi
+    search_files "staged files" --cached
+    ;;
+  msg:1)
+    if ! message=$(cat "$1"); then
+      flag "could not read the message"
+    elif contains_personal "$message"; then
+      flag "the commit message contains the private address"
     fi
     ;;
-  msg)
-    if contains_personal "$(sed '/^#/d' "$2")"; then
-      flag "the commit message contains the personal address"
-    fi
-    ;;
-  range)
-    shift
-    check_range 1 "$@"
-    ;;
-  ci)
-    shift
-    check_range 0 "$@"
-    ;;
+  range:[1-9]*) check_range "$@" ;;
+  tag:1) check_tag "$1" ;;
+  tags:0) check_tags ;;
   *)
-    say "usage: $0 staged | msg <file> | range <revs> | ci <revs>"
+    say "usage: $0 staged | msg <file> | range <revs> | tag <object> | tags"
     exit 2
     ;;
 esac
 
 if [ "$fail" -ne 0 ]; then
-  say "Fix: git config user.email $public_email (in this repo), then amend or rewrite the commits."
+  say "Fix: git config user.email $public_email (in this repo), then rewrite the commits or tags."
   exit 1
 fi

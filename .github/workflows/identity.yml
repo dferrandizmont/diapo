@@ -1,39 +1,49 @@
-# Fails if the owner's personal e-mail appears in an author, committer, commit
-# message or file. Same check as the local hooks (.githooks/check-identity.sh).
+# Fails if a commit or an annotated tag is not signed by an allowed identity.
+# Same check as the local hooks (.githooks/check-identity.sh).
 name: Identity
 
+# Not run on pull requests: other people sign theirs with their own address.
 on:
   push:
-  pull_request:
 
 permissions:
   contents: read
 
 jobs:
   check:
+    if: ${{ !github.event.deleted }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      # The private address is not known here: only identities are checked.
+      IDENTITY_ONLY: 1
     steps:
-      - name: Fetch the history
-        env:
-          REPO: ${{ github.repository }}
-          REF: ${{ github.ref }}
+      - name: Fetch the commit to check, its history and the tags
         run: |
           git init -q repo
           cd repo
-          git fetch -q --no-tags "https://github.com/$REPO" "+$REF:refs/ci/head"
-          git checkout -q refs/ci/head
-      - name: Check every commit and file
-        working-directory: repo
-        env:
-          REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
+          git remote add origin "https://github.com/$REPO"
+          git fetch -q --no-tags origin "$HEAD_SHA"
+          git checkout -q --detach "$HEAD_SHA"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "$HEAD_SHA^{commit}")"
+          git fetch -q origin "+refs/tags/*:refs/tags/*"
           if [ "$EVENT" = pull_request ]; then
-            git fetch -q --no-tags "https://github.com/$REPO" "$BASE_SHA"
-            sh .githooks/check-identity.sh ci "$HEAD_SHA" --not "$BASE_SHA"
-          else
-            sh .githooks/check-identity.sh ci HEAD
+            git fetch -q --no-tags origin "$BASE_SHA"
           fi
+      - name: Check every commit and tag
+        working-directory: repo
+        run: |
+          check="$RUNNER_TEMP/check-identity.sh"
+          if [ "$EVENT" = pull_request ]; then
+            # The script comes from the base, not from the proposed change.
+            git show "$BASE_SHA:.githooks/check-identity.sh" > "$check"
+            sh "$check" range "$HEAD_SHA" --not "$BASE_SHA"
+          else
+            git show "$HEAD_SHA:.githooks/check-identity.sh" > "$check"
+            sh "$check" range "$HEAD_SHA"
+          fi
+          sh "$check" tags
